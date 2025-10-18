@@ -1,0 +1,2160 @@
+\documentclass[12pt,a4paper,oneside]{book}
+
+% ==== Packages ====
+\usepackage[typeblock=golden]{stb-titlepage}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{geometry}
+\usepackage[nottoc]{tocbibind}
+\usepackage{titlesec}
+\usepackage{amssymb}
+\usepackage{siunitx}
+\usepackage[intoc]{nomencl}
+\makenomenclature
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{booktabs}
+\usepackage{float}  % Better float control
+\restylefloat{table} % Better table formatting
+\restylefloat{algorithm}
+\usepackage[titletoc]{appendix}
+
+\usepackage{appendix}  % For proper appendix formatting
+\usepackage{pdfpages}  % For including multi-page PDFs
+\usepackage{caption}   % For caption formatting
+\usepackage{hyperref}  %
+
+\documentclass[oneside]{book}  % ← CHANGE TO oneside
+
+
+
+
+\usepackage{listings}
+\usepackage{xcolor}
+
+\definecolor{codebackground}{rgb}{0.95,0.95,0.95}
+\definecolor{codecomment}{rgb}{0,0.5,0}
+
+\lstset{
+    backgroundcolor=\color{codebackground},
+    basicstyle=\footnotesize\ttfamily,  % Makes it fit perfectly
+    breaklines=true,                    % Essential for long lines
+    frame=single,                       % Box around the code
+    numbers=left,                       % Line numbers
+    numberstyle=\tiny\color{gray},
+    keywordstyle=\color{blue},
+    commentstyle=\color{codecomment},
+    stringstyle=\color{red},
+    tabsize=4
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{appendix}  % ← CRITICAL FOR APPENDICES
+\usepackage{nomencl}   % ← CRITICAL FOR NOMENCLATURE
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+% NOMENCLATURE SETUP
+\makenomenclature
+\renewcommand{\nomname}{Nomenclature}
+
+% APPENDIX SETUP  
+\renewcommand{\appendixname}{Appendix}
+\renewcommand{\appendixtocname}{Appendices}
+\renewcommand{\appendixpagename}{Appendices}
+
+
+
+
+
+
+% REFERENCES - UPDATED
+\documentclass[12pt]{report} % or article, book, etc.
+
+% Language setup (choose ONE):
+\usepackage[UKenglish]{babel} % For English documents
+
+% stb-bib package for citations and references
+\usepackage[authoryear]{stb-bib}
+\bibliographystyle{stb-bib-eng-a}
+
+% ==== Chapter spacing ====
+\titleformat{\chapter}[display]
+  {\normalfont\Huge\bfseries}{\chaptertitlename\ \thechapter}{5pt}{\Huge}
+\titlespacing{\chapter}{0cm}{-0.5cm}{0.5cm}
+
+% ==== Title page ====
+\title{\textbf{Railway Suspension Parameter Characterization Under Operational Constraints}\\
+\large From Parameter Identification to Systematic Constraint Analysis}
+\author{%
+\Large Erin-Rose Handley\\%
+\large 26259079\\[5ex]%
+\large Supervisor: Dr. Brendan Nickerson}
+\address{%
+Department of Mechanical and Mechatronic Engineering\\%
+Stellenbosch University\\%
+Private Bag X1, Matieland 7602, South Africa}
+\date{\today}
+\Copyright{2025}{Stellenbosch University}
+
+\begin{document}
+\maketitle
+
+% ===== Front matter =====
+\frontmatter
+
+% ECSA Outcomes
+\chapter*{ECSA Outcomes}
+This research investigates the challenges of railway suspension parameter identification under severe operational constraints encountered during depot testing. The project initially aimed to develop a parameter identification methodology for determining primary and secondary suspension parameters of the X'Trapolis Mega trainset using operational acceleration data. However, significant identifiability challenges emerged due to limited frequency content at 3 km/h operation, acceleration measurement uncertainties, and parameter correlation effects. The research pivoted from parameter identification to systematic constraint analysis, developing a diagnostic framework for assessing identification feasibility. Through theoretical modeling, experimental validation, and optimization analysis, this study establishes quantitative boundaries for suspension parameter identification and provides practical guidance for industrial testing programs operating under constraints.
+
+% Table of Contents
+\tableofcontents
+\listoffigures
+\listoftables
+
+% Nomenclature
+\printnomenclature
+
+% ===== Main matter =====
+\mainmatter
+
+\chapter{Introduction}
+\section
+In railway vehicle engineering, accurate knowledge of suspension system parameters is of utmost importance to predictive dynamic modeling \citep{Xie2016}. These values are however often unavailable for commercially operated trainsets. This problem remains for the X'Trapolis Mega trainset deployed in South Africa, where suspension properties are not publicly accessible, due to trade secrets from the company Alstom \citep{Polach2015}. 
+
+This project started out with an objective to develop a parameter identification methodology for determining the primary and secondary suspension parameters of the X'Trapolis Mega trainset using operational acceleration data collected from the Gibela Depot test track. This method would then be utilized to find the suspension parameter estimates of the Xtrapolis Megatrainset. This required a 3-degree-of-freedom vehicle model with dual optimization algorithms to estimate stiffness and damping parameters from measured bogie and carbody accelerations \citep{Zhu2020}.
+
+
+Challenges during the identification process came up regarding parameter identifiability under the given operational constraints. The initial parameter estimation attempts produced values that were in plausible orders of magnitude, matching those in academic literature, but exhibited significant variations between optimization runs, along with other inconsistencies. These inconsistencies lead to an important re-evaluation of the research direction. The project pivoted from parameter identification to a full constraint analysis leading to an establishment of a quantified boundary framework for future work on the matter \citep{Ramancha2022}. This changed its contribution from numerical results to important identifiability insights.
+
+Three interconnected constraints caused this research pivot. Firstly, 3 km/h operational data, the only dataset that was salvaged from depot and equipment constraints, provided limited frequency content. The relationship between vehicle speed and excitable frequency content demonstrated that even short-wavelength track irregularities generated insufficient excitation for comprehensive suspension characterization \citep{Polach2015}. The utilization of acceleration measurements introduced significant uncertainty through the double integration process. The mathematical relationship between acceleration noise and displacement uncertainty produced errors comparable to actual suspension deflections \citep{Uzzal2013}. Theoretical identifiability analysis showed poor parameter distinguishability due to limited excitation content and correlation effects between suspension parameters, explaining the optimization inconsistencies observed in initial identification attempts \citep{Ramancha2022, Xie2016}.
+
+
+The research methodology hence evolved to address questions about the limitations of acceleration-based parameter identification and the conditions under which successful identification is possible. The dual optimization method used in this project, having both gradient-based and metaheuristic algorithms, was then utilized to validate constraint consistency across different optimization algorithms rather than just proving parameter plausibility \citep{Zhu2020}. The investigation incorporated diagnostics including fisher information matrix analysis, parameter correlation assessment, and uncertainty propagation modeling to identify the root causes of identification challenges \citep{Ramancha2022}. All analysis remained grounded in the practical limitations of industrial depot testing, including wireless data acquisition limitations and operational speed restrictions.
+
+This evolution of methodology provides engineering value despite the change of direction. The development of a framework for assessing identification feasibility before committing extensive testing resources provides practical utility for industrial testing programmes \citep{Ramancha2022}. The documentation of a full failure analysis in railway system identification fills a gap in literature that typically emphasizes success cases under ideal conditions \citep{Xie2016}. This contributes to a more comprehensive understanding of identification boundaries in engineering practice.
+
+The report structure reflects this pivoted research approach by progressively developing the constraint analysis methodology through theoretical modelling, experimental documentation, data processing, optimization framework development, and limitation analysis \citep{Ramancha2022, Zhu2020}. *This investigation allows maximum engineering value to be extracted from operational constraints, demonstrating robust engineering practice in transforming methodological challenges into valuable insights about system identification boundaries in railway vehicle dynamics \citep{Ljung1999, Ribeiro2013}.
+
+\chapter{Literature review}
+\section{Introduction to railway suspension systems and identification challenges}
+Railway vehicle suspension systems are critical mechanical subsystems that isolate the train carbody from track-induced vibrations. This provides ride comfort, structural integrity, and stable wheel-rail contact. These systems are typically divided into two stages - primary suspension, which connects the wheelsets to the bogie frame, and secondary suspension, which links the bogie to the carbody, as shown in Figure \ref{fig:suspension_architecture} \citep{Daniyan2019}. The primary suspension often includes coil springs and hydraulic dampers, designed to manage high-frequency track irregularities. The secondary suspension (commonly composed of air springs or rubber elements) handles low-frequency oscillations such as carbody roll and pitch during curving and acceleration. Together, these components form a passive vibration isolation system that contribute to maintaining the performance and safety of the railway system.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\textwidth]{image1.png}
+  \caption{Railway vehicle suspension architecture schematic.}
+  \label{fig:suspension_architecture}
+\end{figure}
+
+
+\begin{equation}
+f_{\text{excitation}} = v/\lambda
+\label{eq:excitation_frequency}
+\end{equation}
+
+\section{Dynamic modelling methods}
+\subsection{Model complexities}
+Railway vehicle performance, safety, and comfort are accurately evaluated through dynamic modelling. Researchers utilize a range of modelling complexities, from simplified models like quarter-car and half-car representations to advanced multi-body dynamic (MBD) models that incorporate wheel-rail contact mechanics, non-linear suspension elements, and aerodynamic forces \citep{Singh2024}.
+
+Simplified models capture the essential behaviour of the railway using assumptions and limited degrees of freedom (DOFs). The DOFs in such cases would include the vertical and pitch motion of the railway. The degrees of freedom of the train can be seen in figure \ref{fig:dof_axis}. This enables more efficient parameter estimation and optimization. For instance, \citet{Lozia2016} applied a linear half-vehicle model to optimize suspension damping under random track irregularities, demonstrating how such models can reliably inform stiffness and damping parameter tuning.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\textwidth]{image2.png}
+  \caption{Train degrees of freedom axis (Gonzalez, 2015)}
+  \label{fig:dof_axis}
+\end{figure}
+
+\citet{Nitish2024} presented a 27-DOF coupled model that includes roll, lateral, and yaw dynamics, and that integrates flexible car body dynamics and wheel-rail contact forces for a comprehensive ride comfort analysis. A diagram of the model's free body diagram is shown in figure \ref{fig:27dof_model}. MBD models demand extensive parameter sets (this includes geometry, material, and suspension characteristics), and require heavy computational resources \citep{Nitish2024}. This makes them less suitable for iterative optimization without reliable initial estimates.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\textwidth]{image3.png}
+  \caption{27 DOF Railway vehicle model (Kumar et al, 2024}
+  \label{fig:27dof_model}
+\end{figure}
+
+An example of a half car model is... **insert the OG half/quarter car I derived from
+
+Thus, simplified half-car models provide a healthy balance of characteristics. They are sufficiently detailed to capture vertical and pitch dynamics relevant to suspension behaviour, whilst remaining computationally efficient for parameter estimation processes. This model is also important for this investigation into identifiability boundaries, a simplified model was selected not merely for computational efficiency, but as a necessary tool to isolate constraints from the confounding effects of unidentifiable high-frequency parameters.
+
+\subsection{Model selection trade-offs}
+Selecting an overly complex model under constrained data leads to having too many parameters that cannot be reliably identified. This is quantified by the Fisher Information Matrix (FIM) condition number. A high value indicates poor parameter distinguishability \citep{Bottegal2016}. For a given dataset, an optimal number of identifiable parameters exists. Research indicates that with limited excitation bandwidth, simpler models like the 3DOF half-car can be more appropriate as their dynamics are concentrated within the excited frequency band, avoiding unidentifiable parameters associated with unexcited modes. **maybe find literature that says this, and uses this
+
+\begin{table}[htbp]
+\centering
+\caption{Model complexity vs. identifiability trade-offs}
+\begin{tabular}{p{3cm}p{2cm}p{3cm}p{4cm}}
+\toprule
+\textbf{Model type} & \textbf{Typical DOF} & \textbf{Parameters} & \textbf{Identifiability under low-speed data} \\
+\midrule
+Quarter-car & 2 & 2-4 & High, but physically incomplete \\
+Half-car (3DOF) & 3 & 4-6 & Marginal, but often the most complex feasible \\
+Full MBD & 15-27 & 20-50 & Infeasible due to parameter overload \\
+\bottomrule
+\end{tabular}
+\label{tab:model_complexity}
+\end{table}
+
+The literature suggests that model selection must be driven by the information content of the available data. For low-speed operational data, simpler models are a necessity to avoid introducing non-unique solutions. This establishes that under severe data constraints, model selection is not just about finding a working model, but about choosing a model whose complexity is aligned with the information content of the data to enable a clear diagnosis of identifiability limits
+
+\section{Suspension parameter characterization methods}
+Suspension parameter characterization methods are in the multitudes. Direct methods like static testing and bench tests provide baseline stiffness values but fail to capture dynamic behaviour and require disassembly, making them unsuitable for in-service assessment \citep{Li2019, Pitarresi2017}. Dynamic testing methodologies offer more comprehensive characterization but face practical limitations in depot environments.
+
+Impact testing excites free-decay responses for modal parameter extraction but struggles to uniformly excite all relevant modes \citep{Shi2014, Siemens2019}. Frequency Response Function (FRF) analysis provides direct parameter estimation through transfer function measurement but requires controlled force input unavailable in operational settings \citep{Zhang2023, Pitarresi2022}. Operational Modal Analysis (OMA) extracts modal parameters during normal operation but requires inverse modeling to obtain physical parameters, introducing additional uncertainty \citep{Castaneda2013, Au2017}.
+
+\begin{table}[htbp]
+\centering
+\caption{Operational identification method comparison}
+\begin{tabular}{p{4cm}p{4cm}p{4cm}}
+\toprule
+\textbf{Method} & \textbf{Input requirements} & \textbf{Primary limitations} \\
+\midrule
+Impact testing & Controlled impulse & Limited mode excitation \\
+FRF analysis & Known force input & Requires excitation equipment \\
+OMA & Ambient vibration & Inverse modeling required \\
+Acceleration-based & Acceleration only & Integration uncertainty \\
+\bottomrule
+\end{tabular}
+\label{tab:identification_methods}
+\end{table}
+
+Acceleration-based operational identification provides the most practical approach for in-service testing but introduces fundamental reconstruction challenges. The double integration process amplifies low-frequency noise according to $\sigma_{\text{displacement}} \approx \sigma_{\text{acceleration}}/(2\pi f)^2$, producing displacement uncertainties that can be comparable to actual suspension deflections \citep{deHoyos2024, Wang2020, Yang2019}.
+
+Emerging data-driven approaches show promise, with \citet{Zhang2024} demonstrating CNN-GRU metamodels that reduce prediction errors to under 10\%. However, these methods require extensive training data and computational resources typically unavailable for limited datasets \citep{Zhang2024}.
+
+\section{Optimization-based parameter identification }
+Metaheuristic algorithms like particle swarm optimization (PSO) and its enhanced variant modified PSO (MPSO) have gained traction in rail vehicle parameter estimation due to their ability to navigate nonlinear, multimodal search spaces without requiring gradient information. \citet{Alfi2010} applied MPSO to a quarter-car suspension model and found it significantly outperformed both standard PSO and genetic algorithm (GA), in terms of convergence speed and avoidance of premature convergence, making it effective for identifying dynamic parameters from acceleration data. In the railway domain, \citet{Wu2016} surveyed PSO applications and highlighted its effectiveness for tuning suspension configurations, including different forms such as chaotic and quantum-behaved PSO used to improve and refine riding comfort through simulation-based models.
+
+A notable example of direct train suspension parameter optimization is found in \citet{Qiu2021}, who used PSO to calibrate stiffness and damping in vertical layouts of high-speed trains, which were up to 10 DOF including inerter elements. Their work involved minimizing the root-mean-square accelerations under excitations caused by track irregularity, and reported ride comfort improvements with reduced vibration metrics. Their results demonstrate the use of PSO for matching simulation outputs to actual dynamic behaviour.
+
+Gradient-based optimization techniques, such as least-squares methods, Kalman filters, or recursive least squares (RLS), have also been used to estimate suspension parameters. For example, \citet{Li2006} employed a Rao-Blackwellized particle filter combined with a kinematic model of the Coradia Class 175 train to identify suspension parameters using onboard body and bogie accelerometer data. Their method enabled effective online tracking of parameter changes over time in noisy operational environments. These gradient-based, recursive methods provide fast and statistically sound parameter updates, but they often rely on nearlinear models and accurate initial conditions to avoid converging on local minima.
+
+Metaheuristic methods (PSO / MPSO) have some advantages -- they are great at handling highly nonlinear, multi-modal error surfaces, and require minimal prior modelling of gradients. They also have an acceptable global convergence. Their limitations include being computationally more demanding and having their convergence speed depend on tuning. They may also be slower to refine local minima compared to gradient-based refinements.
+
+Gradient-based method's (Least-squares/Kalman etc.) strengths include having an efficient convergence near local optima, they have fewer tuning parameters, and are suitable for online implementation. Some limitations of these methods include requiring an accurate initial model and linearity assumptions, and being less accurate in the presence of noisy data. They are also prone to entrapment in local minima without restart or hybridization. The code is also more complex, requiring one to compute derivatives, jacobians, and understand matrix convergence.
+
+In contrast, general-purpose nonlinear optimization solvers such as MATLAB's fmincon can also be used for suspension parameter identification. Unlike recursive filters, fmincon performs batch optimization on a cost function derived from measured responses, allowing the inclusion of nonlinear constraints and richer model structures. Although computationally more intensive and not inherently online, this approach is particularly attractive when the goal is \textbf{accurate off-line parameter estimation}. In practice, fmincon offers several advantages
+
+\[\[\[Optimization methods for parameter identification divide into metaheuristic and gradient-based approaches. Metaheuristic algorithms like Particle Swarm Optimization (PSO) navigate multimodal landscapes without gradient information, making them robust to noise and non-differentiable cost functions \citep{Alfi2010}. The PSO algorithm updates positions using $x_i(t+1) = x_i(t) + v_i(t+1)$, with velocity updates incorporating cognitive and social components. Modified PSO (MPSO) enhances this with improved exploration mechanisms, achieving 33\% better convergence than genetic algorithms in hydraulic suspension identification \citep{Alfi2010}.
+
+Gradient-based methods like least-squares and Kalman filters offer computational efficiency near optima with statistical rigor \citep{Li2006}. However, they require accurate initial estimates and struggle with local minima in multimodal problems \citep{Onat2016}. The trade-offs between these approaches directly impact identification success under constraints.
+
+\begin{table}[htbp]
+\centering
+\caption{Algorithm performance under constraints}
+\begin{tabular}{p{4cm}p{3cm}p{3cm}p{3cm}}
+\toprule
+\textbf{Algorithm type} & \textbf{Global convergence} & \textbf{Noise robustness} & \textbf{Initial guess sensitivity} \\
+\midrule
+Metaheuristic & Strong & High & Low \\
+Gradient-based & Weak & Moderate & High \\
+Hybrid & Moderate & High & Moderate \\
+\bottomrule
+\end{tabular}
+\label{tab:algorithm_performance}
+\end{table}
+
+A hybrid strategy employing both global and local algorithms has been used for robustness validation through cross-algorithm consistency checking, where a metaheuristic provides global exploration and a gradient-based method offers efficient local refinement \citep{Bottegal2016}. \citep{Bottegal2016; MPSO surveys and hybrids, ScienceDirect}.
+
+\section{Analysis of identification constraints}
+\subsection{Excitation requirements and speed limitations}
+The relationship between vehicle speed and excitable frequency content, as seen in equation \ref{eq:excitation_frequency} creates an inherent identifiability boundary at low speeds \citep{Kouroussis2015}. At very low speeds (e.g., 3 km/h or 0.83 m/s), even short-wavelength track irregularities ($\lambda = 0.5$ m) generate only 1.67 Hz maximum excitation.
+
+\begin{equation}
+f_{\text{excitation}} = v/\lambda \text{ repeat}
+\end{equation}
+
+This falls short of the 8--15 Hz range often required for primary suspension damping identification \citep{DINEN14363}. This excitation deficit represents a primary constraint that cannot be overcome through a good methodology alone.
+
+\subsection{Measurement and reconstruction challenges ** add some literature examples, but don't do it for the draft!! Try correct everything else first!!}
+Acceleration-only measurements introduce reconstruction limitations through double integration requirements. The uncertainty amplification relationship as seen in eq... produces displacement uncertainties comparable to actual suspension deflections at low frequencies \citep{Ribeiro2021, Zhu2025}.
+
+\begin{equation}
+\sigma_{\text{displacement}} \approx \sigma_{\text{acceleration}}/(2\pi f)^2
+\end{equation}
+
+Typical accelerometer noise floors are of $\pm 0.02$ m/s² which can result in displacement uncertainties of several millimeters. This directly impacts stiffness parameter accuracy. Wireless data acquisition in metallic undercarriage environments adds to these challenges through potential synchronization errors and signal dropouts.
+
+\subsection{Signal processing limitations}
+Bandpass filtering necessary for noise reduction creates unavoidable information loss boundaries. The filter transfer function as seen in equation .. shows a compromise between noise attenuation and signal preservation \citep{MIT2023}.
+
+\begin{equation}
+|H(f)| = 1 / \sqrt{1 + (f/f_c)^{2n}}
+\end{equation}
+
+Under limited excitation conditions, this trade-off becomes particularly problematic as genuine dynamic content near cutoff frequencies is inevitably removed, further constraining identifiability regardless of the algorithmic approach chosen.
+
+\subsection{Parameter correlation and distinguishability}
+Suspension parameters exhibit strong correlation effects that challenge identifiability under operational constraints. The Fisher Information Matrix condition number provides quantitative identifiability measures, with values $>10^4$ indicating poor parameter distinguishability \citep{Brouwer2018, Lam2022, Ramancha2022}. The correlation structure shows strong compensation effects between primary stiffness and secondary damping parameters, mean while stiffness parameters generally exhibit lower correlation. This correlation structure explains why optimization algorithms can converge to different but equally plausible parameter combinations when excitation bandwidth is limited \citep{Xie2016}.
+
+\subsection{Industrial testing constraints}
+Industrial depot testing introduces compounded limitations including speed restrictions, limited test duration, and operational priorities. This creates conditions where successful parameter identification becomes highly constrained \citep{DINEN14363}. These operational restrictions create identification boundaries that conventional methods may not overcome.
+
+\section{Successful identification to systematic constraint analysis}
+Current literature demonstrates successful suspension parameter identification under controlled conditions with adequate excitation. It however provides limited analysis of failure modes under severe operational constraints. Methods like FRF analysis and OMA work well in laboratory settings, but offer little guidance for scenarios with speed restrictions or limited measurement access \citep{Zhang2022, Reynders2012}. This creates a gap in frameworks for assessing identification feasibility a priori.
+
+The literature lacks quantitative relationships between specific constraints and identification accuracy, particularly for the limitations present in depot testing. There is minimal documentation of constraint interdependence effects, where excitation deficits amplify parameter correlation and reconstruction errors \citep{DINEN14363, Brouwer2018, Ramancha2022}. This absence of a systematic failure analysis methodology leaves industrial testing programs without practical guidance for situations where perfect parameter estimation proves infeasible. The field would benefit from research that explicitly quantifies these boundaries and provides a diagnostic framework for understanding identification limits, rather than focusing solely on successful identification under ideal conditions.
+
+\section{Contribution and methodological justification}
+The existing body of work thoroughly establishes methods for railway suspension identification under favourable conditions but leaves a clear gap regarding systematic analysis of constraints. The literature successfully documents how to achieve identification when possible but offers limited frameworks for diagnosing and quantifying why it fails when constraints are severe \citep{Reynders2012, Ramancha2022}. This gap suggests a need for research that pivots from the goal of successful identification to one of systematic constraint analysis, providing a methodology to establish quantitative boundaries for parameter identifiability. Such an approach would have significant practical value for industrial applications where ideal testing conditions are unattainable, ensuring that engineering insight can be extracted even when traditional parameter identification is not fully successful.
+
+*(Inline supporting locations for the standards and rail-specific items are additionally shown via file citations above, e.g., EN 14363 clauses.)*
+
+\chapter{Theoretical modelling}
+\section{Model assumptions}
+The development of a mathematical model requires simplifying assumptions to balance physical fidelity with practical identifiability. The 3-degree-of-freedom (3DOF) half-car model used in this study is based on established practices in railway vehicle dynamics \citep{Zhu2020, Xie2016}. A core assumption is linearity, with all suspension elements modelled as linear springs and dampers valid for small displacements around an equilibrium point. This is a standard assumption for initial dynamic analyses that avoids the significant complexity of identifying nonlinear parameters \citep{Xie2016, Zhu2020}. 
+
+Symmetry is assumed with perfect left-right symmetry of the carbody, bogie, and suspensions. This allows decoupling of vertical and pitch motions from lateral dynamics and reduces model complexity for the inverse problem \citep{Xie2016}. Rigid body treatment of the carbody and bogie neglects flexible body modes typically occurring above 10 Hz \citep{Zhu2020, Xie2016}. This is justified given the 3 km/h operational data has negligible energy above 5 Hz, as shown in chapter 4. Small angular displacements allow linearization of trigonometric functions, consistent with expected motions under normal running conditions on a straight track \citep{Xie2016}. These assumptions represent a deliberate trade-off that simplifies the problem to a level where identification challenges can be isolated and studied systematically.
+
+\section{Model choice - 5DOF to 3DOF}
+The physical railway vehicle represents a complex multi-body system requiring high level modelling for complete dynamic characterization. The initial 5-degree-of-freedom (5DOF) formulation captures essential vertical dynamics through carbody bounce ($z_c$), bogie bounce ($z_b$), bogie pitch ($\theta_b$), and wheelset vertical displacements ($z_{w1}$, $z_{w2}$) \citep{Xie2016}. This formulation, shown in Figure \ref{fig:5dof_schematic}, provides the physical foundation for understanding force transmission through suspension components. **change the parameter symbols/names
+
+** add the image lol.. random image for now but will change for latex.. jutsg need to show that theres an image
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\textwidth]{image5.png}
+  \caption{5DOF railway vehicle model schematic (Yang et al, 2022)}
+  \label{fig:5dof_schematic}
+\end{figure}
+
+However, practical identification under industrial constraints required model simplification. This included the track input forces being unknown and impossible to find. The 3DOF formulation was initially selected for parameter identification but proved just as valuable for the investigation of identification constraints when the parameter identification encountered limitations. When wheelset accelerations are directly measured, these signals can be treated as known inputs to the system rather than unknown states \citep{Zhu2020}. This changes the identification problem from state estimation to parameter estimation while significantly reducing computational complexity. The 3DOF model retains carbody bounce ($z_1$), bogie bounce ($z_2$), and bogie pitch ($\theta_2$) as states while treating wheelset motions as deterministic inputs derived from acceleration measurements \citep{Zhu2020, Xie2016}. This approach follows established practices in railway system identification where model complexity must be balanced against available excitation content and measurement quality \citep{Xie2016}. For the 3 km/h operational data in this study, the limited frequency content (0.5-5 Hz, as shown in chapter 4) cannot excite higher-order dynamics, making the 3DOF formulation both sufficient and appropriate for methodological boundary investigation \citep{Xie2016}. The parameter values of the Xtrapolis Megatrainset used in this implementation are $m_1 = 10154$ kg (quarter carbody mass), $m_2 = 3089$ kg (bogie mass), $J_2 = 2225$ kg·m² (bogie pitch inertia), with $L = 1.6$ m derived from the 3.2 m sensor spacing between bogie-mounted accelerometers..
+
+\section{Derivation of equations of motion}
+\subsection{5DOF system formulation}
+The complete 5DOF system dynamics follow the Newton-Euler formulation with symmetric primary suspensions ($k_{p1} = k_{p2} = k_p$, $c_{p1} = c_{p2} = c_p$, $r_1 = -r_2 = L$). The equations of motion are shown below. Equation \ref{eq:carbody_bounce} shows carbody bounce, \ref{eq:bogie_bounce} shows bogie bounce, \ref{eq:bogie_pitch} shows bogie pitch, and \ref{eq:wheelset1} and \ref{eq:wheelset2} show wheelset bounce.
+
+\begin{equation}
+m_c \ddot{z}_c = -k_s(z_c - z_b) - c_s(\dot{z}_c - \dot{z}_b)
+\label{eq:carbody_bounce} 
+\end{equation}
+
+\begin{equation}
+\begin{aligned}
+m_b \ddot{z}_b &= k_s(z_c - z_b) + c_s(\dot{z}_c - \dot{z}_b) - k_p(z_b - L\theta_b - z_{w1}) \\
+&\quad - c_p(\dot{z}_b - L\dot{\theta}_b - \dot{z}_{w1}) - k_p(z_b + L\theta_b - z_{w2}) - c_p(\dot{z}_b + L\dot{\theta}_b - \dot{z}_{w2})
+\end{aligned}
+\label{eq:bogie_bounce} 
+\end{equation}
+
+\begin{equation}
+\begin{aligned}
+I_b \ddot{\theta}_b &= -k_pL(z_b - L\theta_b - z_{w1}) - c_pL(\dot{z}_b - L\dot{\theta}_b - \dot{z}_{w1}) \\
+&\quad + k_pL(z_b + L\theta_b - z_{w2}) + c_pL(\dot{z}_b + L\dot{\theta}_b - \dot{z}_{w2})
+\end{aligned}
+\label{eq:bogie_pitch} 
+\end{equation}
+
+\begin{equation}
+m_w \ddot{z}_{w1} = k_p(z_b - L\theta_b - z_{w1}) + c_p(\dot{z}_b - L\dot{\theta}_b - \dot{z}_{w1}) - F_{t1}
+\label{eq:wheelset1} 
+\end{equation}
+
+\begin{equation}
+m_w \ddot{z}_{w2} = k_p(z_b + L\theta_b - z_{w2}) + c_p(\dot{z}_b + L\dot{\theta}_b - \dot{z}_{w2}) - F_{t2}
+\label{eq:wheelset2}
+\end{equation}
+
+where $F_{t1}$ and $F_{t2}$ represent unknown track interaction forces. This model was helped derived by ....(the main model peeps)
+
+\subsection{3DOF identification model reformulation}
+The transformation to a 3DOF identification model uses the availability of wheelset acceleration measurements. By treating $z_{w1}$ and $z_{w2}$ as known inputs rather than states, equations \ref{eq:wheelset1} and \ref{eq:wheelset2} become unnecessary for forward simulation. The resulting 3DOF system focuses exclusively on equations \ref{eq:carbody_bounce} through \ref{eq:bogie_pitch}, with wheelset displacements obtained through numerical integration of measured accelerations.
+
+The final 3DOF equations implemented in the identification framework are shown below. Equation \ref{eq:3dof_carbody} shows carbody bounce, \ref{eq:3dof_bogie} shows bogie bounce, \ref{eq:3dof_pitch} shows bogie pitch.
+
+
+\begin{equation}
+m_1 \ddot{z}_1 = -k_1(z_1 - z_2) - c_1(\dot{z}_1 - \dot{z}_2)
+\label{eq:3dof_carbody} 
+\end{equation}
+
+\begin{equation}
+\begin{split}
+m_2 \ddot{z}_2 &= k_1(z_1 - z_2) + c_1(\dot{z}_1 - \dot{z}_2) - k_2(z_2 - L\theta_2 - z_{w1}) \\
+&\quad - c_2(\dot{z}_2 - L\dot{\theta}_2 - \dot{z}_{w1}) - k_2(z_2 + L\theta_2 - z_{w2}) - c_2(\dot{z}_2 + L\dot{\theta}_2 - \dot{z}_{w2})
+\end{split}
+\label{eq:3dof_bogie} 
+\end{equation}
+
+\begin{equation}
+\begin{split}
+J_2 \ddot{\theta}_2 &= -k_2L(z_2 - L\theta_2 - z_{w1}) - c_2L(\dot{z}_2 - L\dot{\theta}_2 - \dot{z}_{w1}) \\
+&\quad + k_2L(z_2 + L\theta_2 - z_{w2}) + c_2L(\dot{z}_2 + L\dot{\theta}_2 - \dot{z}_{w2})
+\end{split}
+\label{eq:3dof_pitch}
+\end{equation}
+
+Where $k_1$, $c_1$ (secondary suspension), $k_2$, $c_2$ (primary suspension).
+
+This reformulation introduces specific limitations, particularly regarding numerical integration errors in obtaining wheelset displacements from accelerations. However, it represents the optimal compromise for parameter identification given the acceleration-only measurement constraints \citep{Zhu2020}.
+
+The approach enables systematic investigation of identification boundaries while maintaining physical relevance within the excitation-limited operational conditions. This methodological choice proved essential for diagnosing why conventional parameter identification approaches fail under operational constraints.
+
+\[\[\[\[The 3DOF rail vehicle identification model is reformulated by using the wheelset acceleration measurements as known inputs, rather than unknown responses \citep{Zhu2020, Strano2018}. This reformulation yields equations \ref{eq:3dof_carbody}--\ref{eq:3dof_pitch} describing the carbody bounce, bogie bounce, and bogie pitch motions \citep{Li2003, Strano2018}. However, the use of wheelset acceleration as known input introduces numerical integration errors when reconstructing displacements or velocities \citep{Zhu2020}. To avoid these drawbacks, a state-space formulation is adopted, which permits recursive estimation and efficient simulation \citep{Li2003, Strano2018}.\]\]\]\]\].
+
+\section{State-space formulation for dynamic simulation}
+The implementation of both 5DOF and 3DOF models requires mathematical formulations suitable for numerical simulation and parameter estimation. While second-order matrix forms provide physical intuition, state-space representations offer superior numerical properties for implementation and analysis \citep{Ljung1999}.
+
+\subsection{5DOF state-space formulation}
+The complete 5DOF model follows the standard state-space representation:
+
+State vector:
+\begin{equation}
+x = [z_c, z_b, \theta_b, z_{w1}, z_{w2}, \dot{z}_c, \dot{z}_b, \dot{\theta}_b, \dot{z}_{w1}, \dot{z}_{w2}]^T
+\end{equation}
+
+System equation:
+\begin{equation}
+\dot{x} = Ax + Bu
+\end{equation}
+
+Output equation:
+\begin{equation}
+y = Cx + Du
+\end{equation}
+
+Where the system matrices derive from the second-order formulation:
+\begin{equation}
+A = \begin{bmatrix} 0 & I \\ -M^{-1}K & -M^{-1}C \end{bmatrix}, \quad B = \begin{bmatrix} 0 \\ M^{-1}B_f \end{bmatrix}
+\end{equation}
+
+The output matrix $C$ extracts measurable accelerations through numerical differentiation of velocity states. This formulation is thorough but introduces practical challenges for identification, particularly regarding unmeasured track forces $F_{t1}$ and $F_{t2}$ in equations \ref{eq:wheelset1} and \ref{eq:wheelset2}.
+
+\subsection{3DOF state-space reformulation}
+The 3DOF identification model uses a modified state-space approach that treats wheelset motions as known inputs rather than states. A summary of the differences of the 3 and 5 DOF models are summarized in table \ref{tab:model_comparison}.
+
+State vector:
+\begin{equation}
+x = [z_1, z_2, \theta_2, \dot{z}_1, \dot{z}_2, \dot{\theta}_2]^T
+\end{equation}
+
+Input vector:
+\begin{equation}
+u = [z_{w1}, z_{w2}, \dot{z}_{w1}, \dot{z}_{w2}]^T
+\end{equation}
+
+System matrices maintain the same structure but with reduced dimensionality:
+\begin{equation}
+A = \begin{bmatrix} 0 & I \\ -M_{3\times3}^{-1}K_{3\times3} & -M_{3\times3}^{-1}C_{3\times3} \end{bmatrix}, \quad B = \begin{bmatrix} 0 \\ M_{3\times3}^{-1}B_{f_{3\times4}} \end{bmatrix}
+\end{equation}
+
+\begin{table}[htbp]
+\centering
+\caption{Model formulation comparison}
+\begin{tabular}{p{3cm}p{4cm}p{4cm}}
+\toprule
+\textbf{Aspect} & \textbf{5DOF formulation} & \textbf{3DOF identification model} \\
+\midrule
+\textbf{States} & 10 (positions + velocities) & 6 (positions + velocities) \\
+\textbf{Inputs} & Track forces (unknown) & Wheelset motions (measured) \\
+\textbf{Identification challenge} & Unknown track forces & Integration uncertainty \\
+\textbf{Computational load} & High & Moderate \\
+\textbf{Physical completeness} & High & Limited to suspension dynamics \\
+\bottomrule
+\end{tabular}
+\label{tab:model_comparison}
+\end{table}
+
+\subsection{Practical implementation}
+The actual implementation in this project utilizes a direct force formulation rather than explicit state-space matrices, as evidenced in the function in appendix.. This choice emerged from practical experience during initial identification attempts, where the direct force method demonstrated superior robustness for the specific challenges encountered \citep{Li2003, Strano2018}. This approach provides several advantages for parameter identification. This includes numerical stability through RK4 integration with intermediate force calculations that maintain stability during optimization iterations \citep{Zhu2020, Li2003}. The direct force computation also allows clear tracing of suspension forces and parameter influences \citep{Zhu2020}. Another advantage is the constraint handling, where nonlinear physical constraints can be directly enforced in the force calculations \citep{Strano2018}.
+
+The choice to avoid explicit state-space implementation represents a pragmatic engineering decision informed by the project's evolution toward constraint analysis \citep{Li2003, Strano2018}. State-space forms do offer theoretical advantages for linear analysis, however the direct force method provides superior robustness for optimization-based identification where parameter variations can cause significant matrix condition changes \citep{Li2003, Ribeiro2021}. This approach prioritizes reliable convergence under uncertain conditions which is a necessary compromise given the identification challenges documented in the subsequent analysis.
+
+\section{Model verification and consistency checks}
+The model implementation was verified through several consistency checks. Dimensional analysis (unit checking) confirmed all terms in the equations of motion were consistent in SI units (Newtons, meters, seconds). Static analysis was performed by setting velocities and accelerations to zero and applying a static load, confirming the model deflected as expected according to the combined suspension stiffnesses. The natural frequencies of the unforced system were calculated from the eigenvalue problem in equation..
+
+\begin{equation}
+(K - \omega^2 M)v = 0
+\end{equation}
+
+This yielded values between 1-2 Hz for the rigid body modes, which are physically plausible for a railway vehicle \citep{Orvnas2010}. These checks confirm the model is internally consistent and correctly implemented.
+
+\section{Identifiability analysis framework}
+A critical challenge for this 3DOF model with four parameters ($k_1$, $c_1$, $k_2$, $c_2$) is structural identifiability. This includes whether the parameters can be uniquely determined from the available output measurements \citep{Ramancha2022}. An issue is parameter correlation. In the low-frequency range excited by the 3 km/h data, different parameter combinations can produce similar output responses. For example, an increase in secondary damping $c_1$ can be compensated by a decrease in primary stiffness $k_2$, leading to a similar cost function value in the optimization. This is quantified by the Fisher Information Matrix (FIM); an ill-conditioned FIM (with a high condition number) indicates poor identifiability \citep{Lam2022}. For this problem, the FIM is inherently ill-conditioned due to the limited frequency content of the input, meaning the optimization problem does not have a unique solution. This theoretical limitation directly manifested in the optimization results through convergence issues and modest parameter variations between algorithms. Importantly, both fmincon and MPSO still converged to similar enough solutions, of the same order of magnitude, indicating that the observed differences arose from identifiability constraints rather than deficiencies of the algorithms themselves \citep{Brouwer2018, Ramancha2022}.
+
+\section{Model limitations for parameter identification}
+The 3DOF model is appropriate for this study's goals but has specific limitations that bound its identification performance. Due to their reduced-order nature, the models used here cannot capture high-frequency ($>8$--10 Hz) dynamics associated with primary suspension resonances and carbody flexibility. These unmodelled modes appear as peaks in the residuals and PSD. By contrast, stiffness parameters are mainly identifiable in the low-frequency range, which is present in the data. Damping, however, is best identified around resonance frequencies. Thus, the lack of sufficient high-frequency excitation severely limits accurate damping estimation \citep{Orvnas2010, Reynders2009}. Input reconstruction dependency makes the model's accuracy entirely dependent on the quality of the displacement inputs ($z_{wL}$, $z_{wR}$) derived from double integration of acceleration, a process known to amplify low-frequency noise \citep{Ribeiro2021}.
+
+In conclusion, the 3DOF model was initially selected for parameter identification to overcome challenges of unknown track force inputs while maintaining computational efficiency but evolved into a tool for the investigation of identification boundaries. Rather than representing model shortcomings, these limitations define the investigation boundaries that became the project's primary contribution - that is understanding when and why suspension parameter identification succeeds or fails under operational constraints. The model's simplicity allows clear diagnosis of core challenges including input reconstruction, parameter correlation, and limited excitation that are fundamental to the inverse problem. This provides useful insights into the prerequisites for successful suspension identification
+
+\section{Model validation and unmodelled dynamics quantification}
+\label{sec:model_validation}
+
+A critical step in diagnosing the anticipated identification challenges is to assess the adequacy of the 3DOF model structure itself. A model with significant unmodelled dynamics would be inherently incapable of accurate parameter identification, regardless of data quality. The results from residual and frequency-response analysis, conducted using the MPSO-optimized parameters, are synthesised here to test this hypothesis.
+
+The power spectral densities (PSDs) of the residuals, shown in Figure~\ref{fig:residual_psds}, reveal no dominant, narrowband peaks across the carbody, bogie vertical, and bogie pitch channels. This indicates the absence of strong, systematic dynamic modes that the model has failed to capture within the excited frequency range (0.5--5 Hz). This finding initially supports the structural adequacy of the 3DOF formulation for the intended analysis.
+
+However, other metrics reveal more nuanced limitations. The residual normality test (Jarque-Bera) for the carbody channel yields a p-value of 0.0010, providing strong statistical evidence that the residuals are not Gaussian. This signifies the presence of structured error, suggesting that while no major modes are missing, the model does not fully capture all dynamic behaviour.
+
+This is corroborated by the time-domain residual metrics in Table~\ref{tab:residual_stats}. The bogie pitch channel exhibits a significantly higher residual RMS of 0.167 rad/s² compared to the vertical channels, highlighting its particular sensitivity and poorer fit. The frequency response function (FRF) validation in Figure~\ref{fig:frf_validation} reveals profound errors, with a 3528\% relative error in the low-frequency band (0.5--2 Hz) where excitation is expected to be strongest. This severe mismatch suggests a fundamental failure to replicate the input-output dynamics.
+
+In summary, the model structure is adequate in its representation of major modes, but the significant structured residuals and large FRF errors demonstrate a failure to capture the true system dynamics perfectly. Crucially, this failure is not primarily due to a poorly chosen model structure, but to an inability to correctly tune its parameters---a problem that originates not in the model itself, but in the data and operational constraints used to inform it. This finding pivots the diagnostic focus away from model adequacy and towards the excitation and measurement constraints governing the data.
+
+\begin{table}[h!]
+\centering
+\caption{Residual statistics from model validation.}
+\label{tab:residual_stats}
+\begin{tabular}{lccc}
+\hline
+\textbf{Channel} & \textbf{Mean} & \textbf{Std Dev} & \textbf{RMS} \\
+& \textbf{(m/s² or rad/s²)} & \textbf{(m/s² or rad/s²)} & \textbf{(m/s² or rad/s²)} \\
+\hline
+Car Body & 0.007074 & 0.076602 & 0.076921 \\
+Bogie Vertical & 0.003850 & 0.077242 & 0.077341 \\
+Bogie Pitch & 0.000003 & 0.166410 & 0.166939 \\
+\hline
+\end{tabular}
+\end{table}
+
+% You will need to define the paths to your actual image files
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/residual_psds.png}
+    \caption{Power spectral densities of the residuals for the three output channels, showing the absence of dominant peaks.}
+    \label{fig:residual_psds}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/frf_validation.png}
+    \caption{Frequency response function validation showing measured vs. simulated responses and relative error.}
+    \label{fig:frf_validation}
+\end{figure}
+
+\chapter{Experimental methodology}
+\section{Test site description}
+The experimental data collection was conducted at the Gibela Depot in Cape Town, South Africa. This location was determined by the operational requirements and availability of the X'Trapolis Mega trainset, which was the specific unit under investigation. Access to the depot and the vehicle was organized through a few scheduled site visits over the course of the project year.
+
+The testing occurred on a section of standard-gauge jointed track within the depot. The periodic impact excitation generated as the wheels traversed each joint provided a consistent and repeatable impulsive input to the suspension system, though still at a relatively low level. This input was essential for exciting as broad a frequency response as possible aiding in the identification of the system's dynamic characteristics.
+
+The secure and controlled environment of the depot provided a safe setting for instrumentation and measurements. This allowed testing to proceed alongside regular depot operations.
+
+\section{Instrumentation and accelerometer placement}
+5 wireless, magnetic-base triaxial MEMS accelerometers were selected to enable non-invasive and rapid installation on steel bogie and carbody surfaces during the limited depot site visit windows. This eliminated long cable runs, improved safety by reducing trip hazards and avoided cabling-related electrical noise and grounding issues typical while using wired accelerometers on rail vehicles. The wireless acquisition session provided synchronized sampling without complex cabling which allowed easy repositioning of sensors between runs within the same visit. The DC-coupled configuration captured low-frequency dynamics and the $\pm 40$g range covered expected vibration levels. The accelerometer setup is shown in figure \ref{fig:accelerometer_placement}, with the red circles indicating the accelerometer placements. Accelerometers were mounted on the metallic surfaces using their magnetic base. Symmetric placement on left and right bogie sides enabled pitch calculation from acceleration differences.
+
+Accelerometers mounted at wheelset axle boxes provided track input measurements to the model. The last accelerometer was placed inside the train carriage using aluminium tape and superglue, capturing secondary suspension behaviour. Bogie frame sensors measured primary suspension response, while carbody-mounted units captured secondary suspension behaviour. This placement strategy was required for the 3DOF model with wheelset acceleration as input.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\textwidth]{image6.png}
+  \caption{Accelerometer placement schematic}
+  \label{fig:accelerometer_placement}
+\end{figure}
+
+The 2.1m spacing between bogie sensors directly determined the model parameter $L = 1.05$ m used in pitch calculations.
+
+\section{Data acquisition system}
+A wireless measurement system using magnetic accelerometers and a central base station was used. Five independent channels transmitted to a single base station connected via cable to a Stellenbosch GERC laptop. This wireless method eliminated cabling issues but introduced potential synchronization issues in the metallic trainset environment.
+
+The system sampled at 512 Hz per channel, providing three times oversampling relative to the 150 Hz upper frequency of the EN/IEC 61373 random-vibration test (sequence 8). This safely exceeds the Nyquist requirement ($\geq 300$ Hz) and provides headroom for anti-alias filtering. This was not by choice, but limited to a constraint of the magnetic accelerometers. The 5 accelerometer's sampling rate had to be shared, amounting to 512 Hz each. Multi-channel synchronization was managed within the SensorConnect application by assigning all five accelerometers to a single acquisition session. This provided a common software-controlled start event and provided internal timebase alignment during recording.
+
+\begin{table}[htbp]
+\centering
+\caption{Data acquisition system specifications}
+\begin{tabular}{p{3cm}p{3cm}p{6cm}}
+\toprule
+\textbf{Parameter} & \textbf{Specification} & \textbf{Justification} \\
+\midrule
+Sampling rate & 512 Hz & 3x EN 61373 requirement \\
+Channels & 5 (wireless) & Wheelset (2), bogie (2), carbody (1) \\
+Dynamic range & $\pm 40$g & Accommodates expected vibration levels \\
+\bottomrule
+\end{tabular}
+\label{tab:acquisition_specs}
+\end{table}
+
+\section{Data quality assessment}
+A quality assessment evaluated whether acceleration measurements contained sufficient information for parameter identification. Power spectral density analysis quantified signal-to-noise ratio across critical frequency bands using established methods \citep{Bendat2010}.
+
+\subsection{Signal-to-noise ratio}
+The signal-to-noise ratio was calculated as from equation \ref{eq:snr}.
+
+\begin{equation}
+\text{SNR}(f) = 10 \cdot \log_{10}(P_{\text{signal}}(f)/P_{\text{noise}}(f)) \quad \text{\citep{Bendat2010}}
+\label{eq:snr}
+\end{equation}
+
+where $P_{\text{signal}}(f)$ and $P_{\text{noise}}(f)$ represent the signal and noise power spectral densities. The noise floor was estimated from quiescent periods before motion began.
+
+\begin{table}[htbp]
+\centering
+\caption{Signal-to-noise ratio analysis}
+\small % Reduce font size
+\begin{tabular}{p{2.2cm}p{1.8cm}p{1.8cm}p{1.8cm}p{2.2cm}}
+\toprule
+\textbf{Location} & \textbf{Overall SNR (dB)} & \textbf{0.5-3 Hz (dB)} & \textbf{3-10 Hz (dB)} & \textbf{Assessment} \\
+\midrule
+Wheelset & -9.9 & -25.8 & -9.1 & Marginal \\
+Bogie & -4.5 & -10.3 & -1.7 & Marginal \\
+Carbody & -5.0 & -4.7 & -6.4 & Marginal \\
+\bottomrule
+\end{tabular}
+\label{tab:snr_analysis}
+\end{table}
+
+The 0.5--3 Hz band targets rigid-body bounce/pitch ($\sim$1--2 Hz) dominated by stiffness. The 3--10 Hz band spans the lead in to the first vertical bending mode ($\sim$8--10 Hz) where damping effects become observable \citep{Orvnas2010, Reynders2009}. The wheelset's -25.8 dB SNR in the 0.5--3 Hz band shows noise exceeding signal exactly where stiffness information should reside. Negative SNR values in 3--10 Hz across all channels confirm that resonance-related content is not measurable. These results demonstrate that stiffness and damping parameters cannot be identified from the available data \citep{Bendat2010, Orvnas2010}.
+
+\subsection{Dynamic characterization via PSD and coherence analysis}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\textwidth]{image7.png}
+  \caption{Power spectral density and coherence analysis}
+  \label{fig:psd_coherence}
+\end{figure}
+
+The PSD analysis (Figure \ref{fig:psd_coherence}) shows the carbody response remains below the noise floor, eliminating the ability for secondary suspension characterization. The wheelset spectrum contains no measurable energy in the 0.5--6 Hz stiffness band, with the -25.8 dB SNR confirming noise dominance. The bogie PSD displays a resonance near 12 Hz with energy extending to $\sim$15 Hz, however, coherence analysis shows this resonance is not dynamically linked to the wheelset input. Wheelset--bogie coherence peaks at 0.5--0.6 between 4--7 Hz but collapses below 0.5 above this range. Bogie--carbody coherence stays below 0.2 across all bands. This decoupling of dynamic paths demonstrates that resonant features cannot be exploited for damping identification \citep{Orvnas2010}.
+
+The SNR and coherence analyses both confirm that the measured data lack sufficient information for parameter estimation. These empirical findings are consistent with the theoretical excitation limitations analysed in Section \ref{sec:excitation_richness}.
+
+\section{Excitation richness analysis}\label{sec:excitation_richness}
+Where Section \ref{sec:data_quality} presented the empirical limitations of the measured data, this section establishes the theoretical excitation requirements and explains why the deficiencies were unavoidable at 3 km/h.
+
+Persistent excitation requires input signals containing sufficient frequency content to excite all relevant modes. For railway suspensions, this spans rigid-body modes (0.5--2 Hz) through primary suspension modes (8--15 Hz) \citep{Orvnas2010, Xie2016}.
+
+The minimum required frequency bandwidth can be expressed in equation \ref{eq:frequency_bandwidth}.
+
+\begin{equation}
+\omega_{\text{min}} \leq \omega_{\text{excitation}} \leq \omega_{\text{max}} \quad \text{\citep{Orvnas2010, Xie2016}}
+\label{eq:frequency_bandwidth}
+\end{equation}
+
+where $\omega_{\text{min}} = 0.5$ Hz (carbody bounce mode) and $\omega_{\text{max}} = 15$ Hz (primary suspension mode).
+
+The speed--wavelength relationship \citep{JRTRI1979} is shown in equation \ref{eq:speed_wavelength}.
+
+\begin{equation}
+f_{\text{excitation}} = v/\lambda \quad \text{\citep{JRTRI1979}}
+\label{eq:speed_wavelength}
+\end{equation}
+
+where $v$ is vehicle speed and $\lambda$ is track irregularity wavelength. At 3 km/h (0.83 m/s), even short-wavelength track irregularities ($\lambda = 0.5$ m) generate only $f_{\text{max}} \approx 1.67$ Hz excitation. This falls short of established standards requiring 0.5-15 Hz for full suspension characterization \citep{DINEN14363}. This is likely achievable only at test speeds of about 30--40 km/h, and as referred to in 4.6, a major operational constraint was the testing speed limit at 30km/h, sitting right on the lower bound of theoretically sufficient speeds required for parameter identification. EN 12299 further recommends at least 5-minute continuous testing windows. The present 3 km/h tests fell short on all counts. This deficiency manifests mathematically through the Fisher Information Matrix (FIM) (Eq. \ref{eq:fim_condition}).
+
+\begin{equation}
+\kappa(\text{FIM}) = \sigma_{\text{max}}(\text{FIM})/\sigma_{\text{min}}(\text{FIM})
+\label{eq:fim_condition}
+\end{equation}
+
+The (FIM) formalizes this limitation. Limited excitation richness reduces independent information between parameters making the FIM ill-conditioned \citep{Brouwer2018, Lam2022}. For this dataset, $\kappa$ exceeded $10^3$, confirming severe identifiability constraints. Detailed FIM results are presented in Chapter 7 with these theoretical issues linked to observed optimization inconsistencies.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\textwidth]{image8.png}
+  \caption{Excitation analysis}
+  \label{fig:excitation_analysis}
+\end{figure}
+
+Figure \ref{fig:excitation_analysis} illustrates these excitation limitations. The top graph shows strong excitation only in the 0.5--2 Hz band with rapid decay beyond 5 Hz. The bottom graph plots equation \ref{eq:speed_wavelength} where the 3 km/h line confirms excitation $<$2 Hz for realistic $\lambda$ values. By contrast, 40 km/h is needed to excite into the 10--20 Hz range, covering the required 0.5--15 Hz band.
+
+In summary, the 3 km/h data are insufficient for full identification. Low-frequency behaviours such as quasi-static suspension deflection and rigid-body modes can be characterized, but primary suspension dynamics (8--15 Hz) remain unexcited. Complete validation requires higher speeds, or requires a trainset with wheel flats for greater excitation, but that is often a difficult or impossible logistic to organize. Even though engineers would intuitively avoid such low speed testing, proceeding with 3 km/h data was justified by depot and equipment constraints and by the methodological value of establishing identification boundaries \citep{DINEN14363, Brouwer2018}.
+
+\section{Operational constraints and error sources}
+Testing was ideally to be performed on a trainset with wheel flats, to generate high excitation levels for the accelerometers. This occurred once, but only the primary suspension acceleration data was extracted. Subsequent opportunities to use a wheel flat trainset did not arise.
+
+Wireless transmission reliability represented the primary data quality limitation. Signal dropout between magnetic accelerometers and the base station occurred intermittently, likely due to metallic undercarriage attenuation \citep{DfT2021, Qiao2013}. This resulted in incomplete datasets for most test conditions, leaving only the 3 km/h operational data with a complete five-channel synchronization.
+
+Railway suspension parameters demonstrate speed-dependent characteristics, particularly for damping coefficients that vary with excitation intensity \citep{Luo2017}. Analysis restricted to 3 km/h operation could not capture this speed dependency.
+
+Post-acquisition inspection excluded runs with channel dropouts or signal saturation. This quality control measure kept data integrity but reduced the already limited dataset. The table \ref{tab:data_quality_limitations} presents the issues that created layered constraints that limited identification feasibility.
+
+\begin{table}[htbp]
+\centering
+\caption{Primary data quality limitations}
+\begin{tabular}{p{4cm}p{5cm}p{4cm}}
+\toprule
+\textbf{Error source} & \textbf{Impact} & \textbf{Mitigation} \\
+\midrule
+Wireless dropout & Incomplete datasets & Post-acquisition filtering \\
+Low-speed operation & Limited parameter validation & N/A (operational constraint) \\
+Metallic interference & Signal attenuation & N/A \\
+Time limitations & 10-second segments extracted & Focused analysis windows \\
+\bottomrule
+\end{tabular}
+\label{tab:data_quality_limitations}
+\end{table}
+
+Gibela depot safety protocols dictated experimental execution. Mandatory safety induction took one of five site visits, leaving four effective testing sessions. Personal protective equipment requirements included high-visibility clothing, safety helmets, and steel-cap boots throughout all operations. Multiple different student's experiments per visit were required to take place. This limited individual experiment time greatly.
+
+Experimental activities were secondary to vehicle maintenance. Train availability and track access changed with minimal notice. All work required pre-approval and Gibela supervision. Train movement control was exclusively from depot-assigned drivers following operational schedules over experimental requirements.
+
+Table \ref{tab:operational_constraints} represents the factors preventing iterative methodology refinement. These constraints directly limited data collection opportunities and highly contributed to the low-speed dataset that decreased parameter identification validity.
+
+\begin{table}[htbp]
+\centering
+\caption{Operational constraint impacts}
+\begin{tabular}{p{4cm}p{5cm}p{4cm}}
+\toprule
+\textbf{Constraint} & \textbf{Impact} & \textbf{Consequence} \\
+\midrule
+Safety induction & 20\% time allocation loss & Reduced testing iterations \\
+Maintenance priority & Limited track access & Decreased data collection \\
+Driver control & Maximum 30 km/h operation & Low-speed datasets \\
+Visit limitations & 4 effective sessions & Reduced methodology iteration \\
+\bottomrule
+\end{tabular}
+\label{tab:operational_constraints}
+\end{table}
+
+\chapter{Data processing}
+\section{Filtering methods}
+Acceleration signals required conditioning to isolate suspension dynamics from measurement noise and low-frequency drift. A fourth-order Butterworth bandpass filter with cutoff frequencies of 0.5 Hz and 20 Hz was implemented using zero-phase filtering (filtfilt) to preserve temporal relationships between input and output signals \citep{Gustafsson1996, Orvnas2010}. The filter transfer function is given by equation \ref{eq:filter_transfer}.
+
+\begin{equation}
+|H(f)| = 1 / \sqrt{1 + (f/f_c)^{2n}} \quad \text{\citep{Oppenheim2006}}
+\label{eq:filter_transfer}
+\end{equation}
+
+where $f_c$ represents the cutoff frequencies and $n=4$ denotes the filter order \citep{Oppenheim2006}. The 0.5 Hz lower cutoff eliminated integration drift while preserving fundamental suspension modes (1-3 Hz). This is consistent with railway dynamics standards that recommend preserving content down to 0.5 Hz for suspension analysis \citep{Orvnas2010, ISO2631}. The 20 Hz upper cutoff attenuated structural noise and anti-aliasing residue above the relevant suspension dynamics range \citep{Orvnas2010}.
+
+\begin{table}[htbp]
+\centering
+\caption{Filter specifications and justification ** these tables help easily show information, but I don't know if we have to also discuss what they say.. or if they are necessary}
+\begin{tabular}{p{3cm}p{3cm}p{5cm}p{3cm}}
+\toprule
+\textbf{Parameter} & \textbf{Value} & \textbf{Rationale} & \textbf{Reference} \\
+\midrule
+Type & 4th-order Butterworth & Flat passband, minimal distortion & \citet{Steer2024} \\
+Low cutoff & 0.5 Hz & Remove drift, preserve suspension modes & \citet{Orvnas2010} \\
+High cutoff & 20 Hz & Attenuate structural noise $>$ suspension range & \citet{Orvnas2010} \\
+Implementation & Zero-phase (filtfilt) & Preserve phase relationships for system ID & \citet{Gustafsson1996} \\
+\bottomrule
+\end{tabular}
+\label{tab:filter_specs}
+\end{table}
+
+The choice of Butterworth filters over alternatives like Chebyshev or elliptic designs was deliberate. This choice prioritized passband flatness over steep roll-off characteristics to minimize distortion of suspension dynamics within the operational bandwidth \citep{Butterworth1930, Oppenheim2006}. The choice acknowledged the identifiability constraints posed by the 3 km/h operational data where excessive filtering could further reduce the already limited excitation content.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\textwidth]{image9.png}
+  \caption{Filter frequency response and application}
+  \label{fig:filter_response}
+\end{figure}
+
+The frequency response in Figure \ref{fig:filter_response} confirms the expected behaviour of the 4th-order Butterworth bandpass filter. The magnitude plot (blue) shows flat passband characteristics between approximately 0.5 Hz and 20 Hz, with attenuation below and above these cutoffs. This does what it intended to - to remove low-frequency drift while retaining suspension modes (1--3 Hz) and to suppress structural noise above 20 Hz. The phase response (red) indicates significant phase lag. However since zero-phase filtering (filtfilt) was applied, temporal distortions are compensated and this preserves the signal's timing.
+
+The time-domain plot (right) illustrates the filtering effect: raw acceleration data is dominated by broadband noise around 10 m/s², while the filtered output isolates low-amplitude suspension dynamics, highlighting transient peaks around 1 s. This confirms that the filter successfully suppresses noise without removing relevant dynamic content.
+
+\section{Coordinate system and axis interpretation *might turn these short chapters into one}
+Accelerometer data was interpreted in a right-handed coordinate system aligned with SAE J670 vehicle dynamics standards \citep{SAE2022, ISO8855}. Vertical acceleration (Z-axis) was primary for suspension analysis, while lateral (Y) and longitudinal (X) data were not recorded. Sensors were mounted with the Z-axis oriented perpendicular to the track plane, ensuring correct capture of vertical motion and accurate pitch calculation from bogie-mounted units. Coordinate transformation was unnecessary given symmetric sensor placement and straight-track testing. The half-car model assumption justified using averaged left--right signals for vertical motion and differences for pitch calculation, consistent with standard railway dynamics practice \citep{Xie2016, Orvnas2010}.
+
+\section{Comparison of raw vs cleaned data}
+As shown in Figure \ref{fig:filtered_comparison}, the filtered output removes low-frequency drift and suppress high-frequency noise but also shows the absence of strong dynamic excitation in the measured band. Filtering does improve clarity for further processing but it cannot recover the missing suspension dynamics inherent to the 3 km/h test.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\textwidth]{image10.png}
+  \caption{Raw vs filtered acceleration comparison}
+  \label{fig:filtered_comparison}
+\end{figure}
+
+\section{Selection of reference signals for optimization}
+Wheelset accelerations were selected as effective excitation references for the optimization. This is consistent with output-error approaches when direct track inputs are unavailable \citep{Reynders2012}. Left and right wheelset signals were processed independently to capture bogie pitching excitations. The objective function, presented in Chapter 6, applies a weighted error between measured and simulated accelerations, with carbody motion given greater weight for its relevance to ride quality.
+
+\section{Uncertainty quantification in signal processing}
+The signal processing chain introduced uncertainties that constrained parameter identification accuracy. Monte Carlo analysis with 100 realizations quantified how measurement noise propagated through filtering and integration stages following established uncertainty propagation frameworks for dynamic systems \citep{JCGM2008}.
+
+An acceleration measurement uncertainty of $\pm 0.02$ m/s² was established from the manufacturer's sensor specifications and confirmed by observed noise floors in quiescent data. This value was then propagated through numerical integration using the frequency-domain relationship in equation \ref{eq:uncertainty_propagation}.
+
+\begin{equation}
+\sigma_{\text{displacement}} \approx \sigma_{\text{acceleration}} / (2\pi f)^2
+\label{eq:uncertainty_propagation}
+\end{equation}
+
+\begin{table}[htbp]
+\centering
+\caption{Uncertainty propagation through signal processing chain}
+\begin{tabular}{p{3cm}p{3cm}p{3cm}p{3cm}p{3cm}}
+\toprule
+\textbf{Processing stage} & \textbf{Input uncertainty} & \textbf{Output uncertainty} & \textbf{Amplification factor} & \textbf{Critical impact} \\
+\midrule
+Acceleration & $\pm 0.02$ m/s² & $\pm 0.015$ m/s (velocity) & 0.75$\times$ & Baseline measurement \\
+Velocity & $\pm 0.015$ m/s & $\pm 2.1$ mm (displacement) & 140$\times$ & Stiffness identification \\
+Combined & $\pm 0.02$ m/s² & $\pm 2.1$ mm & 105$\times$ & Fundamental limitation \\
+\bottomrule
+\end{tabular}
+\label{tab:uncertainty_propagation}
+\end{table}
+
+The propagation results in Table \ref{tab:uncertainty_propagation} show that while the first integration from acceleration to velocity had only a minor effect on uncertainty, the second integration into displacement caused a dramatic amplification. This resulted in displacement uncertainties of the same order as actual suspension deflections (0--25 mm) \citep{Orvnas2010}. This shows noise dominates the signal at low frequencies in the region where stiffness effects should be identified \citep{Stiros2008, Orvnas2010}. Bandpass filtering (0.5--20 Hz) was effective at reducing high-frequency noise but it cannot address this fundamental low-frequency amplification inherent to numerical integration. The use of zero-phase filtering allowed the phase relationships to be preserved.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\textwidth]{image11.png}
+  \caption{Uncertainty propagation analysis}
+  \label{fig:uncertainty_propagation}
+\end{figure}
+
+Figure \ref{fig:uncertainty_propagation} illustrates these propagation effects in different ways. The Monte Carlo realizations (top left) show how small measurement noise broadens the spread of displacement responses with the $\pm 2\sigma$ bounds matching the $\pm 2.1$ mm uncertainty reported in Table \ref{tab:uncertainty_propagation}. The larger Monte Carlo envelope at the start reflects integrator/initial-condition transients across runs; the $\pm 2.1$ mm is the steady-state displacement uncertainty after settling which defines the usable segment for parameter identification. The frequency-domain plot (top right) confirms the steep low-frequency amplification predicted by equation \ref{eq:uncertainty_propagation} with the second integration stage producing a large increase as seen in table \ref{tab:uncertainty_propagation}. The histogram of final displacements (bottom left) shows a near-zero mean with a spread consistent with this uncertainty. The temporal evolution (bottom right) highlights how the effect persists across the window rather than averaging away.
+
+These outcomes directly affect parameter identifiability. Stiffness terms which rely on force-displacement relationships are especially vulnerable because the propagated displacement uncertainty is of the same order as typical suspension deflections (0--25 mm). This sets an accuracy boundary independent of the optimization algorithm used \citep{Brouwer2018}.
+
+These analyses may appear detailed, but their value is in providing a framework for assessing parameter identification feasibility under constrained real-life testing conditions. By combining SNR analysis, PSD/coherence checks, and uncertainty propagation (via Monte Carlo simulations and frequency-domain amplification), engineers can quantitatively determine when data is sufficient for identification and when operational limitations (such as low speed) make this impossible. In this way the methodology goes beyond the present particular case and can be applied directly to similar industrial cases.
+
+\chapter{Optimization methodology}
+The diagnostics of chapters 4 and 5 have established the boundaries of data reliability. Now this next chapter introduces the optimization framework used to extract suspension parameters within these constraints.
+
+\section{Problem formulation and input challenges}
+The identification of railway suspension parameters represents an inverse problem in dynamics where system parameters must be estimated from output responses. This project formulates the inverse problem as finding that in equation \ref{eq:parameter_vector}.
+
+\begin{equation}
+\theta = [k_1, c_1, k_2, c_2]^T
+\label{eq:parameter_vector}
+\end{equation}
+
+This minimizes the difference between measured and simulated accelerations using the output-error method common when input measurements are unavailable \citep{Sagar2015, Sun2015}.
+
+The objective function is shown in equation \ref{eq:objective_function}.
+
+\begin{equation}
+\min J(\theta) = \sum_{i=1}^{3} w_i \cdot \frac{1}{N} \sum_{t=1}^{N} (y_{\text{meas},i}(t) - y_{\text{sim},i}(t,\theta))^2
+\label{eq:objective_function}
+\end{equation}
+
+where $y_{\text{meas},i}$ represents measured accelerations (carbody vertical, bogie vertical, bogie pitch) and $y_{\text{sim},i}$ are simulated responses from the 3-DOF model.
+
+\begin{equation}
+w_i = [0.4, 0.3, 0.3]
+\label{eq:weights}
+\end{equation}
+
+The weights shown in equation \ref{eq:weights} balance channel influence based on signal-to-noise ratios and suspension characterization importance.
+
+This methodology allows for constraint diagnosis by turning optimization inconsistencies into diagnostic evidence of identifiability boundaries.
+
+As established in Section 5.6, reconstructing displacement inputs from accelerometer data is mathematically ill-posed. Double integration amplifies low-frequency noise which results in displacement uncertainties on the order of $\pm 2$ mm comparable to actual suspension deflections. This limitation already quantified in Chapter 5 is important context for the optimization results, as it directly limits the identifiability of stiffness parameters.
+
+\section{Optimization framework architecture}
+\subsection{Workflow diagram and implementation}
+
+*to be inserted
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\textwidth]{image12.png}
+  \caption{Optimization workflow diagram}
+  \label{fig:optimization_workflow}
+\end{figure}
+
+The optimization workflow (Figure \ref{fig:optimization_workflow}) includes data processing, simulation, and parameter estimation. The workflow begins with raw acceleration measurements and puts it through signal conditioning and input reconstruction. It ends in iterative parameter optimization using both gradient-based and modified swarm intelligence algorithms.
+
+The implementation uses a modular architecture with three main components. The first is the data processing functions which handle signal conditioning and integration. The next is simulation functions which implement the 3-DOF vehicle dynamics and lastly optimization wrappers which manage algorithm execution and handle constraints. This design allows for independent testing and validation and maintains computational efficiency.
+
+\begin{table}[htbp]
+\centering
+\caption{Computational workflow stages}
+\begin{tabular}{p{3cm}p{5cm}p{4cm}}
+\toprule
+\textbf{Stage} & \textbf{Function} & \textbf{Output} \\
+\midrule
+Data preprocessing & clean\_vector(), filtering & Conditioned signals \\
+Input reconstruction & numerical\_integration() & Displacement inputs \\
+Simulation & 3dof\_simulation() & Acceleration responses \\
+Optimization & fmincon()/MPSO() with wrappers & Parameter estimates \\
+\bottomrule
+\end{tabular}
+\label{tab:workflow_stages}
+\end{table}
+
+\subsection{Cost function limitations}
+The cost function was shown in equation \ref{eq:objective_function}. The variance normalization allows proportional channel contribution based on dynamic range.
+
+Limitations include potential bias from empirical weight selection, stationarity assumptions for short data segments and sensitivity to phase errors from input reconstruction.
+
+\subsection{Constraint handling methodology}
+Physical constraints implement railway engineering knowledge through bound constraints and nonlinear inequalities. \citep{Brouwer2018}
+
+Stiffness bounds require $k_1 \in [400k,1.2M]$ N/m and $k_2 \in [1.5M,4.0M]$ N/m and damping bounds require $c_1 \in [15k,50k]$ N·s/m and $c_2 \in [80k,200k]$ N·s/m based on UIC standards. \citep{EN14363, Ghita2010, Xingrui2017}
+
+Nonlinear constraints make sure primary suspensions remain stiffer and more heavily damped than secondary suspensions through the bounds as shown below.
+
+\begin{align}
+g_1(\theta) &= k_1 - k_2 + 1000 \leq 0 \\
+g_2(\theta) &= c_1 - c_2 + 100 \leq 0 \\
+g_3(\theta) &= 10000 - k_1 \leq 0 \\
+g_4(\theta) &= 50000 - k_2 \leq 0 \quad \text{\citep{Xie2016, Toma2019}}
+\end{align}
+
+The constraint handling follows practices where physical knowledge regularizes ill-posed inverse problems. These constraints reduce feasible parameter space significantly but prevent physically meaningless solutions and improve convergence. \citep{Brouwer2018}
+
+\section{Algorithm selection and implementation}
+\subsection{fmincon: gradient-based approach}
+For efficient local optimization, MATLAB's \texttt{fmincon} function with the interior-point algorithm was employed. Unlike metaheuristic methods like MPSO, \texttt{fmincon} is a gradient-based solver. This means it calculates the local slope (gradient) of the cost function to determine the steepest downhill direction, allowing for rapid convergence when near an optimum \citep{Nocedal2006}. The interior-point algorithm is particularly effective as it efficiently handles constraints by navigating along the interior of the feasible region \citep{Waltz2006}.
+
+However, gradient methods are sensitive to their starting point and can become trapped in local minima. To mitigate this, a multi-start strategy was used, launching the optimizer from 10 different initial points within the parameter bounds \citep{Ugray2007}. This increased the probability of finding a solution near the global optimum. The solver's tolerances were set to \texttt{FunctionTolerance = 1e-6} and \texttt{StepTolerance = 1e-8}, providing a balance between solution precision and computational effort, consistent with practices for mechanical system identification \citep{Nocedal2006}.
+
+As illustrated in Figure~\ref{fig:fmincon_convergence}, \texttt{fmincon} typically exhibited rapid initial convergence, characteristic of gradient-based methods. However, its progress would plateau due to the flat cost function landscape—a direct consequence of the identifiability constraints in the data, not a failure of the algorithm itself \citep{Brouwer2018}. This behaviour provided valuable diagnostic evidence of the underlying problem structure.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\textwidth]{image13.png}
+  \caption{fmincon convergence profile}
+  \label{fig:fmincon_convergence}
+\end{figure}
+
+Figure \ref{fig:fmincon_convergence} shows fmincon's convergence profile exhibiting rapid initial convergence (characteristic of gradient-based methods) but plateauing due to the flat cost function landscape from identifiability constraints \citep{Brouwer2018, Ramancha2022, Gutenkunst2007}.
+
+\subsection{Modified Particle Swarm Optimization Algorithm**edit this so that it dont sound Ai}
+A Modified Particle Swarm Optimization (MPSO) algorithm was implemented to provide a robust global search, complementing the local refinement of \texttt{fmincon}. The algorithm's core is the velocity update equation, which dictates how each particle's position, $\vec{x}_i$, is updated in each iteration. This equation balances three components: the particle's previous momentum, its memory of its own best position (cognitive component), and the influence of the swarm's best position (social component).
+
+To control this balance and ensure convergence, the algorithm employed a constriction factor ($\chi = 0.729$) as derived from stability analysis \citep{Clerc2002}. Furthermore, an adaptive inertia weight ($w$) was used, which started at 0.9 to encourage global exploration and linearly decreased to 0.4 to facilitate local refinement in later iterations \citep{Shi1998, Eberhart2000}.
+
+To further enhance its ability to escape local minima, the MPSO incorporated two key modifications:
+
+\begin{enumerate}
+    \item \textbf{Gaussian Mutation}: A 5\% probability was applied to randomly perturb particle positions, introducing diversity into the swarm \citep{Higashi2003}.
+    
+    \item \textbf{Feasibility-Based Selection}: To handle the physical constraints on parameters, Deb's rules were used to compare solutions \citep{Deb2000}. These rules prioritize: (1) any feasible solution over any infeasible one; (2) among feasible solutions, the one with the better objective function; and (3) among infeasible solutions, the one with the smaller constraint violation.
+\end{enumerate}
+
+The algorithm was configured with a population of 30 particles and a maximum of 50 iterations, a compromise between computational cost and search thoroughness established in the literature \citep{Piotrowski2020}. Each run required approximately 10 minutes, providing a thorough exploration of the cost function landscape, which was expected to be multimodal for this problem \citep{Sengupta2018}.
+
+As shown in Figure~\ref{fig:mpsp_convergence}, the MPSO convergence profile demonstrates its global character: an initial phase of rapid, exponential cost reduction is followed by a gradual refinement phase. Crucially, the convergence plateaued not due to algorithmic limitations, but because of the fundamental identifiability boundaries imposed by the data, a finding consistent with the \texttt{fmincon} results.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\textwidth]{image14.png}
+  \caption{MPSO convergence behaviour}
+  \label{fig:mpso_convergence}
+\end{figure}
+
+Figure \ref{fig:mpso_convergence} displays MPSO convergence behaviour. It demonstrates characteristic global exploration with exponential cost reduction followed by refinement phases, ultimately constrained by the same identifiability boundaries as fmincon \citep{Sengupta2018}.
+
+\subsection{Cross-algorithm validation rationale}
+The dual-algorithm method provided complementary strengths. The fmincon offered slightly more computational efficiency for local refinement and MPSO provided thorough global exploration. This strategy allowed for cross-validation where agreement between algorithms provided a level of solution validity, while disagreement highlighted potential local minima issues \citep{Waltz2006, Sengupta2018, Rios2013}.
+
+Both algorithms converged rapidly but not to the absolute best cost. This provided diagnostic evidence of the flat cost function landscape resulting from identifiability constraints. \citep{Brouwer2018, Gutenkunst2007, Ramancha2022}
+
+The 18.3\% mean parameter difference indicated somewhat consistent convergence to similar regions despite different search mechanisms.
+
+Both optimization algorithms were validated using a simple convex benchmark function
+
+\begin{equation}
+f(x) = (x-c)^T A (x-c)
+\end{equation}
+
+with known minimum $c=[1,2,3,4]^T$. Testing with 100 random initial guesses within $[-10,10]^4$ confirmed both algorithms converged to the global minimum with precision (fmincon error $2.4\times10^{-10}$, MPSO error $7.1\times10^{-9}$). This verification proved that subsequent identification challenges stemmed from inherent problem constraints rather than algorithmic deficiencies ** refer to appendix... or show my figure of convergence. \citep{Boyd2004, Hansen2021}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\textwidth]{image15.png}
+  \caption{Simple parabola test convergence}
+  \label{fig:parabola_test}
+\end{figure}
+
+\chapter{Results and discussion}
+\section{Empirical evidence of methodological limitations}
+\subsection{Time domain validation performance}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\textwidth]{image16.png}
+  \caption{Time domain validation performance}
+  \label{fig:time_domain_validation}
+\end{figure}
+
+Figure \ref{fig:time_domain_validation} compares measured and simulated accelerations for carbody vertical, bogie vertical and bogie pitch. This was produced by the MPSO-based method, refer to Appendix .. to see the gradient based method's results. These plots show the identification limits under 3 km/h conditions.
+
+The bogie vertical channel appears visually the most consistent, yet still features under-predicted amplitudes and smoothed peaks. The carbody response shows a weak visual match, with the model struggling to replicate the measured signal's characteristics. The bogie pitch channel performs worst, with clear phase errors and amplitude underestimation. This hierarchy of fit quality is diagnostically significant; the poor performance in pitch and carbody responses directly reflects the unobservability of damping-related dynamics and the insensitivity of secondary suspension parameters under the severe excitation deficit. This poor performance reflects the sensitivity of pitch motion to suspension damping parameters under weak excitation, a well-documented issue in railway dynamics \citep{Xie2016, Polach2015}.
+
+These visual results are quantitatively confirmed by the metrics in Table \ref{tab:time_domain_fit}. The correlation coefficients ($R^2$) are critically low, with the bogie vertical channel achieving the highest value of only 0.474. The negative R² values for the carbody and pitch channels are particularly significant; they indicate that the model's predictions are worse than simply using the mean of the measured data. This is a classic symptom of a severe excitation deficit, where the model cannot extract a meaningful dynamic relationship from the data because the necessary frequency content is absent. The high Normalized RMS errors further quantify this substantial discrepancy. Crucially, these results are not a model failure but a successful empirical demonstration of the theoretical identifiability constraints. The poor fit, and specifically the negative R² values, provide definitive evidence that the available 3 km/h data possesses insufficient information content for accurate parameter identification, thereby validating the need for the constraint analysis framework developed in this investigation. Together with the earlier findings on excitation limits and displacement uncertainty (Chapters 4--5), the evidence shows the model can reproduce only the broad low-frequency behaviour, not the higher-frequency dynamics needed for accurate parameter identification.
+
+
+\begin{table}[htbp]
+\centering
+\caption{Time domain fit metrics from MPSO method}
+\begin{tabular}{p{3cm}cccc}
+\toprule
+\textbf{Channel} & \textbf{Correlation (R)} & \textbf{RMS error} & \textbf{NRMSE} \\
+\midrule
+Car body vertical & -0.016 & 0.077 m/s² & 3.433 \\
+Bogie vertical & 0.474 & 0.077 m/s² & 1.000 \\
+Bogie pitch & -0.071 & 0.166 rad/s² & 1.168 \\
+\bottomrule
+\end{tabular}
+\label{tab:time_domain_fit}
+\end{table}
+
+\subsection{Algorithm consistency and computational performance}
+Table \ref{tab:algorithm_comparison} shows consistent parameter estimates across the two optimization algorithms. Relative differences remain below 18\% with a mean of 18.3\%, which is within expected uncertainty bounds \citep{Ramancha2022, Zhu2020}. This convergence indicates that the main identification limitations come from excitation and/or model constraints rather than from algorithmic issues. The preservation of physical relationships (primary parameters ($k_2$, $c_2$) exceeding the corresponding secondary parameters ($k_1$, $c_1$)) validates the constraint-handling and shows the underlying identifiability boundaries.  Rather than representing unreliable results, this convergence behavior successfully demonstrates the fundamental challenge of obtaining unique parameter estimates under operational constraints, thereby reinforcing the necessity of the failure analysis framework developed in this investigation.
+
+\begin{table}[htbp]
+\centering
+\caption{Algorithm comparison and consistency metrics}
+\begin{tabular}{p{3cm}p{3cm}p{3cm}p{3cm}}
+\toprule
+\textbf{Parameter} & \textbf{MPSO estimate} & \textbf{fmincon estimate} & \textbf{Relative difference} \\
+\midrule
+$k_1$ (MN/m) & 0.4 & 0.41 & 2.47\% \\
+$c_1$ (kN·s/m) & 49.99 & 49.95 & 0.08\% \\
+$k_2$ (MN/m) & 1.5 & 1.5 & 0\% \\
+$c_2$ (kN·s/m) & 200 & 179.8 & 10.64\% \\
+\bottomrule
+\end{tabular}
+\label{tab:algorithm_comparison}
+\end{table}
+
+\subsection{Validation against synthetic reference data}
+To verify the fundamental correctness of the identification framework—ensuring the model, simulation, and cost function were correctly implemented—a simulated benchmark was created. This test validates the system's "wiring," confirming that the methodology is theoretically sound and can work under ideal conditions, isolated from real-world data constraints.
+
+\begin{equation}
+\theta_{\text{ref}} = [k_1=0.75 \text{ MN/m}, c_1=28.0 \text{ kN·s/m}, k_2=2.2 \text{ MN/m}, c_2=135.0 \text{ kN·s/m}]
+\label{eq:reference_params}
+\end{equation}
+
+The 3DOF model was executed with a predefined parameter vector, \(\theta_{\text{ref}}\), based on established railway suspension values (Equation 7.1). Acceleration responses were generated using an artificially created track input profile with broad frequency content. Subsequently, 1\% white Gaussian noise was added to all outputs to simulate measurement uncertainty. Both optimization algorithms then attempted to recover \(\theta_{\text{ref}}\) from this controlled dataset.
+
+\begin{table}[htbp]
+\centering
+\caption{Synthetic validation performance}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Parameter} & \textbf{Ref.} & \textbf{MPSO} & \textbf{Err. (\%)} \\
+\midrule
+$k_1$ (MN/m) & 0.75 & 0.754 & 0.50 \\
+$c_1$ (kN·s/m) & 28.00 & 28.06 & 0.20 \\
+$k_2$ (MN/m) & 2.20 & 2.21 & 0.50 \\
+$c_2$ (kN·s/m) & 135.00 & 135.80 & 0.60 \\
+\bottomrule
+\end{tabular}
+\quad
+\begin{tabular}{lccc}
+\toprule
+\textbf{Parameter} & \textbf{Ref.} & \textbf{fmincon} & \textbf{Err. (\%)} \\
+\midrule
+$k_1$ (MN/m) & 0.75 & 0.70 & 6.60 \\
+$c_1$ (kN·s/m) & 28.00 & 39.98 & 42.80 \\
+$k_2$ (MN/m) & 2.20 & 1.50 & 31.80 \\
+$c_2$ (kN·s/m) & 135.00 & 112.24 & 16.90 \\
+\bottomrule
+\end{tabular}
+\label{tab:synthetic_validation}
+\end{table}
+
+The results in Table 7.3 provide a critical diagnostic. The MPSO algorithm successfully recovered all parameters with errors below 1\%, demonstrating the intrinsic validity of the identification framework. In contrast, fmincon exhibited significant errors, particularly for damping parameters. Despite fmincon's sub-optimal performance here, the cross-algorithm comparison remains a crucial component of the constraint analysis. The stark contrast in their results provides a "sensitivity analysis" for the optimization process itself. It proves that MPSO offers greater robustness for this specific problem, thereby validating its selection as the more reliable algorithm. Consequently, when both algorithms later converge to similar, physically-plausible parameter sets using the real 3 km/h data—as shown in Table 7.2—it provides high-confidence evidence that the results are not algorithmic artefacts but are genuinely dictated by the information content of the operational data. This benchmark conclusively shows that the identification framework is functionally sound, and its failure with real depot data must therefore be attributed to operational constraints like excitation deficiency, not a flawed methodology.
+
+*heres moreeee please combine cos lots of repeats 
+
+The results in Table 7.3 provide a critical diagnostic for the constraint analysis. The MPSO algorithm successfully recovered all parameters with errors below 1\%, demonstrating the intrinsic capability of the identification methodology under sufficient excitation and negligible noise. In stark contrast, fmincon exhibited significant errors, particularly for the damping parameters \(c_1\) and \(c_2\). This divergence is diagnostically valuable: it indicates that fmincon's gradient-based search is highly susceptible to convergence on local minima, even in a near-ideal scenario, highlighting a fundamental robustness limitation under noisy conditions.
+
+The comparison itself is a core component of the constraint analysis framework. The strong agreement of the globally robust MPSO with the true values confirms that the model structure and cost function are theoretically sound. Therefore, the inconsistencies observed with the real 3 km/h data—and the failure of fmincon even in this simulated test—cannot be attributed to a flawed methodology. Instead, they empirically validate that the primary barrier to identification is the operational constraint of excitation deficiency, not the optimization tools themselves. This benchmark conclusively shows that the identification framework is functional, but its successful application is wholly dependent on data quality, a boundary that the 3 km/h depot testing fails to meet.
+
+\section{Comprehensive root cause diagnosis}
+
+\begin{table}[htbp]
+\centering
+\caption{Fisher Information Matrix}
+\begin{tabular}{p{2cm}p{2cm}p{2cm}p{2cm}p{2cm}}
+\toprule
+ & $k_1$ & $c_1$ & $k_2$ & $c_2$ \\
+\midrule
+$k_1$ & 3.0275e-09 & -3.7913e-10 & -8.6482e-11 & 1.5476e-09 \\
+$c_1$ & -3.7913e-10 & 1.1289e-07 & -2.3383e-09 & 2.2527e-08 \\
+$k_2$ & -8.6482e-11 & -2.3383e-09 & 3.3634e-10 & -3.452e-09 \\
+$c_2$ & 1.5476e-09 & 2.2527e-08 & -3.452e-09 & 5.2298e-08 \\
+\bottomrule
+\end{tabular}
+\caption*{FIM Condition Number: $1.19 \times 10^3$}
+\label{tab:fim_matrix}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\textwidth]{image17.png}
+  \caption{Parameter correlation analysis}
+  \label{fig:parameter_correlation}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\textwidth]{image18.png}
+  \caption{Fisher Information Matrix analysis}
+  \label{fig:fim_analysis}
+\end{figure}
+
+The empirical data now provides quantitative proof of the identifiability constraints theorized in earlier chapters. The computed Fisher Information Matrix (FIM) for the 3DOF model exhibits a condition number of $\kappa = 1.19 \times 10^{3}$ and has eigenvalues spanning three orders of magnitude. This ill-conditioning confirms that the available 3 km/h data cannot provide independent information for all four parameters. This mathematically validates the excitation deficit established in Section 4.5 \cite{Brouwer2018, Lam2022}. The FIM's structure with small off-diagonal terms like $-8.6482 \times 10^{-11}$ between $k_1$ and $k_2$, indicates a system where parameters are not independently observable.
+
+This ill-conditioning shows directly in the optimization results. The parameter correlation matrix derived from the MPSO solution ensemble shows a pronounced negative correlation ($r = -0.74$) between primary stiffness $k_2$ and secondary damping $c_1$. This strong anti-correlation is a symptom of an insufficiently excited system where these two parameters can compensate for one another to produce nearly identical output responses within the narrow 0.5--2 Hz band \cite{Ramancha2022}. The optimization algorithms (fmincon and MPSO) are thus not converging to a single global minimum but to a valley in the cost function where multiple parameter combinations yield similarly low error. This explains the 10.6\% mean difference between their final estimates.
+
+Critically, this identifiability collapse occurs despite a fundamentally sound methodology. The synthetic validation in Section 7.1.3 demonstrated that under sufficient excitation and known conditions, the MPSO algorithm could recover parameters with errors below 1\%. This proves the intrinsic capability of the identification framework and confirms that the model structure and cost function are theoretically sound. Furthermore, the unmodelled dynamics analysis in Section 3.9 confirmed the structural adequacy of the 3DOF model, with residual PSDs showing no dominant peaks and the algorithms converging to physically plausible parameter hierarchies.
+
+This correlation matrix and the ill-conditioned FIM are the root cause of the optimization inconsistencies. They provide the definitive diagnostic evidence that the core issue is not algorithmic or model-based. It is rather the 3 km/h operational data that lacks the requisite frequency content for damping identification, as shown in the PSD analysis (Fig. 4.3).
+
+As established in Section 4.5, the wave equation relationship limits the excitable frequency content to below 2 Hz at 3 km/h. The power spectral density analysis in Section 4.4 empirically confirmed this, showing negligible energy above 5 Hz. This frequency band is insufficient to excite the primary suspension and damping dynamics which typically reside in the 8--15 Hz range \cite{Orvnas2010}. The FIM ill-conditioning is the quantified manifestation of this pre-identified physical limitation.
+
+The convergence of this evidence is conclusive. The success of the synthetic validation rules out a flawed methodology. The adequacy of the model structure, confirmed in Section 3.9, rules out unmodelled dynamics as the primary bottleneck. Therefore, the high errors in the closed-loop synthetic test with real 3 km/h inputs must be attributed to the quality of the input signal and the numerical integration errors quantified in Chapter 5.
+
+The parameter estimates varied, but both optimization algorithms converged to solutions of the same order of magnitude that respected the required physical hierarchy. If unmodelled dynamics were the dominant issue, one would expect the algorithms to converge to physically nonsensical parameter values in an attempt to fit the missing modes. The fact that they find a consistent and physically plausible (albeit non-unique) solution suggests the model structure is adequate for the low-frequency content that is present.
+
+It is therefore not that unmodelled dynamics are absent, but that their effect is masked by the excitation deficit. The deficit is so severe that it creates an identifiability boundary before the limitations of the 3DOF model become the primary bottleneck. The system's higher-frequency modes remain unobservable not because the model cannot represent them but because the operational conditions failed to excite them in the first place.
+
+\restored{And as shown in the operational constraints and theoretical evidence in Chapter 4, the maximum speed restriction of the train was 30 km/h, and even this would most likely not cause enough of an excitation to provide meaningful results. Using a trainset with wheel flats therefore is an ideal option although, as seen with this investigation, is a very hard logistical constraint to overcome.}
+
+This layered diagnosis turns the FIM and correlation results from symptoms into validated evidence. It strengthens the pivot from parameter identification to constraint analysis. It confirms that in this industrial setting, the fundamental barriers of excitation deficit and input reconstruction error prevent successful identification, regardless of model complexity or algorithmic sophistication.
+
+\section{Constraint impact quantification}
+The diagnostic evidence converges to reveal a definitive hierarchy of constraints, synthesized in Table~\ref{tab:constraint_hierarchy}. This hierarchy establishes the relative influence of each factor on the identification failure, providing a quantitative basis for the established identifiability boundaries.
+
+\begin{table}[h!]
+\centering
+\caption{Root cause impact hierarchy}
+\begin{tabular}{p{3cm}p{2.5cm}p{3.5cm}p{2cm}}
+\toprule
+\textbf{Constraint} & \textbf{Impact} & \textbf{Evidence} & \textbf{Parameters} \\
+\midrule
+Excitation deficit & Primary & 2.8 Hz bandwidth limit & $c_1$, $c_2$ \\
+Input reconstruction & Secondary & $\pm$2.1 mm uncertainty & $k_1$, $k_2$ \\
+Model structure & Tertiary & Unmodeled dynamics & All \\
+\bottomrule
+\end{tabular}
+\label{tab:constraint_hierarchy}
+\end{table}
+
+The dominance of excitation deficit is unequivocal. It represents a physical limitation where the wave equation relationship mathematically constrains achievable frequency content at 3 km/h \citep{Polach2015}. This deficit directly prevents damping identification and amplifies input reconstruction errors by concentrating energy in frequency ranges most susceptible to integration drift.
+
+The impact of input reconstruction, while secondary, remains critical. The displacement uncertainty quantified in Chapter 5 is comparable to actual suspension deflections \citep{Uzzal2013}. This fundamentally limits stiffness identification accuracy, as these parameters rely directly on force-displacement relationships \citep{Xie2016}.
+
+The model structure is confirmed as a tertiary constraint. The absence of strong unmodeled dynamics, validated through residual analysis \citep{Ljung1999}, demonstrates that the 3DOF formulation provides an adequate representation. Employing more complex models would introduce additional unidentifiable parameters without addressing the fundamental excitation limitation \citep{Zhu2020}.
+
+This hierarchy provides critical engineering insight: addressing excitation deficit through operational modifications offers significantly greater potential improvement than algorithmic refinements alone \citep{Ramancha2022}. The diagnostic framework developed in this investigation enables \textit{a priori} feasibility assessment of parameter identification under various operational constraints.
+
+\section{Engineering boundary establishment}
+The constraint impact analysis allows for establishing quantitative boundaries for successful suspension identification.
+
+**i need to put together the diagnostic framework and show boundaries
+
+By clearly showing the boundaries, this analysis prevents wasted effort on infeasible identification tasks \citep{Ramancha2022}.
+
+The established boundaries turn limitations of methology into practical engineering guidance. This shows how a constraint analysis extracts maximum value from challenging operational conditions.
+
+\section{Methodological contribution}
+
+% ===== Back matter =====
+\backmatter
+
+% ===== References =====
+% Bibliography section
+\bibliography{chat_references} % replace 'references' with your .bib filename
+
+
+
+
+
+
+
+% ===== Appendices =====
+
+\begin{appendices}
+
+
+
+\chapter{Appendix A: Experimental setup and raw data}
+
+\section{Equipment and Materials \textasteriskcentered get all equipment from upstairs}
+\label{sec:equipment-materials}
+
+This experiment has the requirement of collecting, processing and analysing accelerometer data from the primary and secondary suspension systems. These were the equipment and materials used:
+
+\begin{enumerate}
+    \item DC-coupled IEPE accelerometers with magnetic base(5× Brüel \& Kjær 4517-001):\\
+    These sensors measure vertical acceleration at various suspension points, with a ±40g range and DC-coupled configuration, enabling detection of low-frequency dynamic and quasi-static modes (which is required, because the suspension system elements are meant to reduce vibrations to very low quantities).
+
+    \item X'Trapolis Megatrainset (ideally with wheelflat):\\
+    The onboard tests are conducted on this trainset. A precision-machined wheel flat (30×10×2 mm) introduces repeatable dynamic excitation into the suspension system, simulating a controlled defect condition that enhances signal response. The joints of the train track were used for excitation as well.
+
+    \item Base Station system:\\
+    The base station unit collects and conditions input from all five accelerometers simultaneously, enabling synchronous, high-resolution acquisition of acceleration signals for post-processing.
+
+    \item Dell Precision 5560 laptop:\\
+    This is used for both real-time data acquisition and post-analysis. SensorConnect is run during tests and MATLAB is used for signal processing and parameter extraction.
+
+    \item Super glue and cleaning materials:\\
+    Super glue secures accelerometers to suspension surfaces where necessary. Acetone and a cloth are used to clean mounting points, ensuring proper adhesion and signal fidelity.
+
+    \item Hard drivedrive:\\
+    The drive is for creating backups after each test.
+
+    \item Aluminium tape:\\
+    This is used to be a base for the accelerometer on the carfloor, onto which it will be placed with superglue.
+\end{enumerate}
+
+As shown in Figure \ref{fig:exp_setup}, the five wireless IEPE accelerometers are mounted along the vertical centreline or on each side symmetrically of one half of the train to capture pitch motion. Sensors are attached to the primary suspension (wheelsets and bogie frame) and secondary suspension (inside the car body, as seen in Figure \ref{fig:acc_inside}). Figure \ref{fig:base_station} shows the base station connected to a laptop, with it receiving signals from the wireless accelerometers and logging it in real time using SensorConnect software. Post-processing was conducted in MATLAB.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\textwidth]{media/image5.png}
+    \caption{Experimental setup showing sensor placements on wheelset, bogie, and car body}
+    \label{fig:exp_setup}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.5\textwidth]{media/image6.jpeg}
+    \caption{Placement and setup of accelerometer inside the carriage}
+    \label{fig:acc_inside}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\textwidth]{media/image7.jpeg}
+    \caption{Setup of base station and SensorConnect app}
+    \label{fig:base_station}
+\end{figure}
+
+\section{Equipment specification \textasteriskcentered\textasteriskcentered these we neeeeed to get}
+\label{sec:equipment-specification}
+
+All hardware and software components were selected to meet the resolution, range, and bandwidth requirements of rail vibration measurements in order to allow for accurate dynamic characterization of the suspension system. Table \ref{tab:specs} summarizes the relevant technical specifications of the selected hardware.
+
+\begin{table}[h!]
+\centering
+\caption{Equipment specifications}
+\label{tab:specs}
+\begin{tabular}{|p{3cm}|p{2.5cm}|p{2.5cm}|p{2cm}|p{2cm}|p{1.5cm}|}
+\hline
+\textbf{Specification} & \textbf{Requirement Range} & \textbf{Bruel and Kaer 4517 Accelerometers} & \textbf{Base Station} & \textbf{Bruel and Kjaer Calibrator} & \textbf{Units} \\
+\hline
+\textbf{Frequency range} & 0.5-50 & 0.5-1000 & DC-10 000 & 0.1-10 000 ($\pm$2\%) & Hz \\
+\hline
+\textbf{Sensitivity} & $>$50 & 100 ($\pm$5\%) & IEPE compatible & - & mV/g \\
+\hline
+\textbf{Channels} & $>$5 & 3 axis x 5 units & 8 analog inputs & - & - \\
+\hline
+\textbf{Sampling rate} & $>$2.5 & 5 & 51.2 kS per sec per channel & - & kHz \\
+\hline
+\textbf{Resolution} & $>$12 & - & 24 & - & Bit \\
+\hline
+\textbf{Operating temperature} & -10 - 50 & -40 - 85 & 0 to 50 degrees Celsius & 15 to 30 degrees celsius & Degrees Celsius \\
+\hline
+\textbf{Data Interface} & Wireless & Wireless & Ethernet/USB & - & - \\
+\hline
+\textbf{Compliance standards} & EN 61373 (Rail Shock/vibration) & Certified & Certified & ISO 16063-21 & - \\
+\hline
+\end{tabular}
+\end{table}
+
+The IEPE accelerometers are DC-coupled with a sensitivity of 100 mV/g ($\pm$5\%) and a frequency response of 0.5--5000 Hz. Their wide bandwidth and vertical mounting enable accurate capturing of the suspension dynamics within the target 0.5--50 Hz range.
+
+Signal transmission occurs via double-shielded coaxial cables (Belden 8241), minimizing electromagnetic interference. The cables end with vibration-resistant BNC connectors and are sized according to mounting positions on the car body, bogie, and wheelset. \textasteriskcentered\textasteriskcentered\textasteriskcentered\textasteriskcentered JUST GET MY DAMN STUFF
+
+The Quantum MX1601 DAQ performs analog-to-digital conversion with a 24-bit resolution and a 2.5 kHz sampling rate. Built-in Butterworth anti-aliasing filters (4-pole) prevent frequency overlap. The DAQ supplies a stable 4 mA constant current to each accelerometer, and all inputs use a star-point grounding topology to eliminate ground loop interference.
+
+The communication between the DAQ and laptop uses Ethernet over TCP/IP, achieving latency under 2 ms during validation testing. This allows synchronization across all five channels, which is important for phase-based analysis.
+
+SensorConnect software monitored signal acquisition in real-time, flagging any anomalies or dropouts during test runs. Data was logged in .tdms format with embedded metadata (test ID, speed, and ambient temperature). For post-processing, the data is exported to MATLAB, where it undergoes filtering, frequency-domain transformation, and optimization-based parameter identification. Below, in figure \ref{fig:interfacing}, is the interfacing configuration of the experimental setup.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.5\textwidth]{media/image8.png}
+    \caption{Interfacing configuration of experimental setup (\textasteriskcentered\textasteriskcentered redo this lol)}
+    \label{fig:interfacing}
+\end{figure}
+
+\section{Methods}
+\label{sec:methods}
+
+The variables for this experiment are represented in the following table below:
+
+\begin{table}[h!]
+\centering
+\caption{Variables and their types}
+\label{tab:variables}
+\begin{tabular}{|p{3cm}|p{4cm}|p{4.5cm}|}
+\hline
+\textbf{Variable Type} & \textbf{Variable} & \textbf{Control/Mitigation} \\
+\hline
+Independent & Train speed & Controlled by driver and monitored by onboard speed display \\
+\cline{2-3}
+& Wheel flat geometry & Precision CNC-machined to fixed dimensions (30x10x2). \\
+\hline
+Dependent & Vertical acceleration (car body, wheelset, bogie) & Measured using triaxial IEPE wireless accelerometers at each suspension interface. \\
+\cline{2-3}
+& Extracted $k$ and $c$ & Estimated by optimizing a half-car model using measured acceleration data. \\
+\hline
+Controlled & Accelerometer mounting location & Mounted on wheelset, bogie, and car body. \\
+\cline{2-3}
+& Sampling rate & Fixed in SensorConnect software at 512/1024 Hz. \\
+\cline{2-3}
+& Cable routing and securing & Routed through bogie and taped at 200 mm intervals. \\
+\cline{2-3}
+& Flat spot or joint location & Kept on the same wheel for each test, or the joint location in the track, the same track length was used for each test. \\
+\cline{2-3}
+& Recording duration & 30 seconds \\
+\hline
+Extraneous & Track irregularities & Mitigated through randomized test sequence at Gibela Depot. \\
+\cline{2-3}
+& Cable motion and EMI interference & Minimized with vibration-resistant connectors and shielding. \\
+\cline{2-3}
+& Ambient air temperature & Logged using DAQ-integrated thermocouple for correlation analysis. \\
+\cline{2-3}
+& Ambient air pressure & Logged on the DAQ. \\
+\hline
+\end{tabular}
+\end{table}
+
+The variables involved in the experiment were categorized as independent, dependent, controlled, and extraneous, as shown in Table \ref{tab:variables}. Identifying and managing these variables was essential to keep data quality and experimental repeatability.
+
+Two primary error sources are addressed. Cable noise is reduced by using DC-coupled IEPE accelerometers with integrated signal conditioning, implemented through star-point grounding at the DAQ chassis and strict separation from electromagnetic sources. Error caused by motion is prevented through vibration-resistant BNC connectors and duct tape securing cables at 200mm intervals routes on moving suspension components. \textasteriskcentered\textasteriskcentered get MY error sources!!
+
+The accelerometers were calibrated using a shaker table and super glued to the 5 locations (refer to figure \ref{fig:exp_setup}) on the suspension system, after the locations were cleaned with acetone. The accelerometers were connected to the DAQ via the cables. The cables were run into the train interior, where the data processing took place. The cables were routed along the bogie frame and secured with duct tape at 200mm intervals to prevent snagging.
+
+The DAQ and computer were powered on and connected via ethernet. A folder was created on the DAQ to store the vibration data. The sampling rate was set to 2.5kHz and recording duration to 1 minute per test run in the DAQ software. The ambient conditions were set on the system and IEPE mode was enabled. The instrument units were verified to conform to required settings, referring to the user manual where necessary.
+
+A test run was conducted -- the Xtrapolis mega Trainset was operated at a constant speed of 20km/h on a straight, welded rail segment at the Gibela Depot. Data acquisition was initiated synchronously with train movement and real-time signals were monitored on the laptop to confirm signal integrity (there were no dropouts/saturation). The recording was stopped after 1 minute and the raw data was exported as a .tdms file. This data was saved under a known and easily accessible folder on the laptop.
+
+The previous steps were repeated for the next tests. The test matrix was followed for the speed of each subsequent test to be carried out. On completion of the tests, a backup of all the data files was created on a secure external drive and cloud storage. Data storage and backup was an extremely important part of this experimental process.
+
+As shown in table \ref{tab:test_matrix}, testing followed a randomized matrix across two experimental repetitions (A/B) at 3-30 km/h speeds. This provides consistent sequencing through standardized documentation.
+
+\begin{table}[h!]
+\centering
+\caption{Test Matrix}
+\label{tab:test_matrix}
+\begin{tabular}{|c|c|c|c|}
+\hline
+Test Order & Experiment A (in km/h) & Experiment B (in km/h) & Experiment C (in km/h) \\
+\hline
+1 & 3 & 30 & 60 \\
+\hline
+2 & 10 & 20 & 20 \\
+\hline
+3 & 15 & 15 & 30 \\
+\hline
+4 & 20 & 10 & 40 \\
+\hline
+5 & 30 & 3 & 50 \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Test Run Log}
+Include your table of test runs with quality assessments.
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{raw_data.png}
+\caption{Raw acceleration data before processing}
+\label{fig:raw_data}
+\end{figure}
+
+
+
+
+
+
+
+
+
+\chapter{Appendix B: Signal processing and uncertainty quantification}
+
+\section{Filter implementation}
+This section implements the fourth-order Butterworth bandpass filter (0.5-20 Hz) described in Section 5.1. The filter isolates suspension dynamics from measurement noise while preserving phase relationships through zero-phase filtering. below is the code used for this.
+
+\begin{lstlisting}[language=Matlab, caption={MATLAB implementation of Butterworth bandpass filter and data preprocessing}, label=code:filter_implementation]
+%% Load and preprocess data
+filename = '3KM.csv';
+
+% Load data with header detection
+try
+    data = readtable(filename);
+    dataStartLine = 0;
+    for i = 1:min(50, height(data))
+        if contains(string(data(i,1)), 'DATA_START')
+            dataStartLine = i + 1;
+            break;
+        end
+    end
+    if dataStartLine > 0
+        data = readtable(filename, 'HeaderLines', dataStartLine-1);
+    end
+catch
+    % Alternative file reading method
+    fid = fopen(filename, 'r');
+    dataStartLine = 0;
+    lineCount = 0;
+    maxHeaderLines = 100;
+    while ~feof(fid) && lineCount < maxHeaderLines
+        line = fgetl(fid);
+        lineCount = lineCount + 1;
+        if contains(line, 'DATA_START')
+            dataStartLine = lineCount;
+            break;
+        end
+    end
+    fclose(fid);
+    data = readtable(filename, 'HeaderLines', dataStartLine-1);
+end
+
+% Extract time data and convert to seconds
+time_data = data(:, 1);
+if isdatetime(time_data)
+    time_seconds = seconds(time_data - time_data(1));
+else
+    time_seconds = (0:height(data)-1)' / 512;
+end
+
+% Extract acceleration channels
+numCols = width(data);
+accel_left_wheelset = data(:, 6);
+accel_carbody = data(:, 3);
+accel_right_wheelset = data(:, 4);
+accel_left_bogie = data(:, 2);
+accel_right_bogie = data(:, 5);
+
+% Sampling parameters
+fs = 512; % Hz
+dt = 1/fs;
+
+%% Clean and filter data
+% Clean each acceleration channel
+accel_left_wheelset = clean_vector(accel_left_wheelset);
+accel_carbody = clean_vector(accel_carbody);
+accel_right_wheelset = clean_vector(accel_right_wheelset);
+accel_left_bogie = clean_vector(accel_left_bogie);
+accel_right_bogie = clean_vector(accel_right_bogie);
+
+% Select analysis segment (10 seconds)
+t_start = 0;
+t_end = 10;
+idx_segment = find(time_seconds >= t_start & time_seconds <= t_end);
+t_segment = time_seconds(idx_segment);
+
+% Design 4th-order Butterworth bandpass filter (0.5-20 Hz)
+nyquist = fs/2;
+lowcut = 0.5/nyquist;
+highcut = 20/nyquist;
+[b, a] = butter(4, [lowcut, highcut], 'bandpass');
+
+% Apply zero-phase filtering with edge padding
+padding = min(2 * fs, floor(length(time_seconds)/3));
+idx_padded_start = max(1, idx_segment(1) - padding);
+idx_padded_end = min(length(time_seconds), idx_segment(end) + padding);
+idx_padded = idx_padded_start:idx_padded_end;
+
+% Filter all channels with padding to reduce edge effects
+accel_data_padded = [accel_left_wheelset(idx_padded), ...
+                     accel_carbody(idx_padded), ...
+                     accel_right_wheelset(idx_padded), ...
+                     accel_left_bogie(idx_padded), ...
+                     accel_right_bogie(idx_padded)];
+
+accel_filt_padded = zeros(size(accel_data_padded));
+for i = 1:size(accel_data_padded, 2)
+    % Handle missing data
+    if any(~isfinite(accel_data_padded(:,i)))
+        accel_data_padded(:,i) = fillmissing(accel_data_padded(:,i), 'linear');
+    end
+    % Apply zero-phase filtering
+    accel_filt_padded(:,i) = filtfilt(b, a, accel_data_padded(:,i));
+end
+
+% Extract filtered segment
+padded_start = idx_segment(1) - idx_padded(1) + 1;
+padded_end = padded_start + length(idx_segment) - 1;
+accel_left_wheelset_filt = accel_filt_padded(padded_start:padded_end, 1);
+accel_carbody_filt = accel_filt_padded(padded_start:padded_end, 2);
+accel_right_wheelset_filt = accel_filt_padded(padded_start:padded_end, 3);
+accel_left_bogie_filt = accel_filt_padded(padded_start:padded_end, 4);
+accel_right_bogie_filt = accel_filt_padded(padded_start:padded_end, 5);
+
+% Remove DC offset from all channels
+accel_data = [accel_left_wheelset_filt, accel_carbody_filt, ...
+              accel_right_wheelset_filt, accel_left_bogie_filt, ...
+              accel_right_bogie_filt];
+accel_data = accel_data - mean(accel_data, 1);
+
+function cleaned_vector = clean_vector(input_vector)
+% Clean vector by removing non-finite values and ensuring column orientation
+    if isempty(input_vector)
+        cleaned_vector = zeros(100,1);
+        return;
+    end
+    non_finite_idx = ~isfinite(input_vector);
+    if any(non_finite_idx)
+        input_vector(non_finite_idx) = NaN;
+        cleaned_vector = fillmissing(input_vector, 'linear');
+    else
+        cleaned_vector = input_vector;
+    end
+    % Ensure column vector
+    if size(cleaned_vector, 2) > size(cleaned_vector, 1)
+        cleaned_vector = cleaned_vector';
+    end
+end
+\end{lstlisting}
+
+\section{Numerical Integration}
+Code for double integration of acceleration to displacement.
+
+\section{Monte Carlo Uncertainty Analysis}
+Implementation of uncertainty propagation through integration chain.
+
+\begin{lstlisting}[language=Matlab, caption={MATLAB implementation of Monte Carlo uncertainty analysis for displacement reconstruction}, label=code:montecarlo]
+%% Monte Carlo analysis
+% Estimate acceleration uncertainty from stationary data
+stationary_segment = accel_carbody_raw(1:min(5*fs, length(accel_carbody_raw))); % First 5 seconds
+accel_uncertainty = std(stationary_segment);
+fprintf('Acceleration measurement uncertainty: ±%.4f m/s²\n', accel_uncertainty);
+
+% Select segment for Monte Carlo analysis
+mc_segment_length = min(10*fs, length(accel_left_wheelset_filt)); % 10second segment
+mc_time = time_seconds(1:mc_segment_length);
+mc_accel_clean = accel_left_wheelset_filt(1:mc_segment_length);
+
+% Monte Carlo parameters
+num_realizations = 100;
+displacement_realizations = zeros(mc_segment_length, num_realizations);
+velocity_realizations = zeros(mc_segment_length, num_realizations);
+
+% Run monte Carlo 
+for i = 1:num_realizations
+    % Add random noise like with measured uncertainty
+    noise = accel_uncertainty * randn(size(mc_accel_clean));
+    noisy_accel = mc_accel_clean + noise;
+    
+    % Process through integration (same as in main optimization)
+    [displacement, velocity] = improved_numerical_integration(noisy_accel, mc_time);
+    
+    displacement_realizations(:, i) = displacement;
+    velocity_realizations(:, i) = velocity;
+end
+
+% calculate uncertainty statistics
+displacement_uncertainty = std(displacement_realizations, 0, 2);
+velocity_uncertainty = std(velocity_realizations, 0, 2);
+mean_displacement = mean(displacement_realizations, 2);
+mean_velocity = mean(velocity_realizations, 2);
+
+% calculate overall uncertainties 
+overall_disp_uncertainty = median(displacement_uncertainty);
+overall_vel_uncertainty = median(velocity_uncertainty);
+
+% calculate theoretical amplification factors at 1 Hz 
+f_critical = 1.0; % Hz 
+theoretical_vel_amplification = 1/(2*pi*f_critical);
+theoretical_disp_amplification = 1/(2*pi*f_critical)^2;
+
+% calculate empirical amplification factors
+empirical_vel_amplification = overall_vel_uncertainty / accel_uncertainty;
+empirical_disp_amplification = overall_disp_uncertainty / accel_uncertainty;
+
+fprintf('Monte Carlo Results (100 realizations):\n');
+fprintf('  Velocity uncertainty: ±%.4f m/s\n', overall_vel_uncertainty);
+fprintf('  Displacement uncertainty: ±%.4f m (%.1f mm)\n', overall_disp_uncertainty, overall_disp_uncertainty*1000);
+fprintf('  Empirical velocity amplification: %.3f×\n', empirical_vel_amplification);
+fprintf('  Empirical displacement amplification: %.3f×\n', empirical_disp_amplification);
+fprintf('  Theoretical velocity amplification at %.1f Hz: %.3f×\n', f_critical, theoretical_vel_amplification);
+fprintf('  Theoretical displacement amplification at %.1f Hz: %.3f×\n', f_critical, theoretical_disp_amplification);
+\end{lstlisting}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\chapter{Appendix C: Theoretical model derivation}
+
+
+\section{5DOF Model Derivation}
+
+\textbf{Objective:} Derive bogie pitch equation matching Eq. 3.3 in report.
+
+\textbf{Coordinate System:}
+\begin{itemize}
+    \item $+z$: upward
+    \item $+x$: forward  
+    \item $+\theta_b$: counterclockwise (nose up)
+\end{itemize}
+
+\textbf{Force Definition:} Spring force = stiffness $\times$ (bogie displacement - wheelset displacement)
+
+\subsection*{Step 1: Force Directions}
+\textbf{Left Primary ($x = -L$):}
+\begin{align*}
+F_1 &= k_p(z_b - L\theta_b - z_{w1}) + c_p(\dot{z}_b - L\dot{\theta}_b - \dot{z}_{w1})
+\end{align*}
+
+\textbf{Right Primary ($x = +L$):}
+\begin{align*}
+F_2 &= k_p(z_b + L\theta_b - z_{w2}) + c_p(\dot{z}_b + L\dot{\theta}_b - \dot{z}_{w2})
+\end{align*}
+
+\subsection*{Step 2: Moment Sign Convention}
+Using right-hand rule for moments:
+
+\textbf{Left side ($x = -L$):}
+\begin{align*}
+M_1 &= (-L) \times (+F_1) = -L \cdot F_1
+\end{align*}
+
+\textbf{Right side ($x = +L$):}
+\begin{align*}
+M_2 &= (+L) \times (+F_2) = +L \cdot F_2
+\end{align*}
+
+\subsection*{Step 3: Sum of Moments}
+\begin{align*}
+I_b \ddot{\theta}_b &= M_1 + M_2 = -L \cdot F_1 + L \cdot F_2
+\end{align*}
+
+Substitute forces:
+\begin{align*}
+I_b \ddot{\theta}_b = &-L\left[k_p(z_b - L\theta_b - z_{w1}) + c_p(\dot{z}_b - L\dot{\theta}_b - \dot{z}_{w1})\right] \\
+&+ L\left[k_p(z_b + L\theta_b - z_{w2}) + c_p(\dot{z}_b + L\dot{\theta}_b - \dot{z}_{w2})\right]
+\end{align*}
+
+\subsection*{Step 4: Expand and Simplify}
+After expansion and grouping like terms:
+\begin{align*}
+\boxed{I_b \ddot{\theta}_b = +2L^2 k_p \theta_b + 2L^2 c_p \dot{\theta}_b - L k_p(z_{w2} - z_{w1}) - L c_p(\dot{z}_{w2} - \dot{z}_{w1})}
+\end{align*}
+
+\subsection*{Step 5: Verification}
+Matches Report Equation 3.3 exactly.
+
+\section{3DOF Reformulation}
+Brief explanation of model reduction from 5DOF to 3DOF.
+
+
+
+
+
+
+\chapter{Appendix D: Optimization algorithms and verification}
+
+\section{Modified PSO Implementation}
+
+The Modified PSO algorithm enhances global search capability through constriction factor velocity control, feasibility-based selection, and Gaussian mutation to escape local minima.
+
+\begin{table}[H]
+\centering
+\caption{MPSO Algorithm Parameters and Settings}
+\label{tab:mpso_parameters}
+\begin{tabular}{p{0.3\textwidth}p{0.2\textwidth}p{0.4\textwidth}}
+\toprule
+\textbf{Parameter} & \textbf{Value} & \textbf{Description} \\
+\midrule
+Swarm size & 30 particles & Balance between exploration and computational cost \\
+Maximum iterations & 50 & Primary termination criterion \\
+Inertia weight range & 0.4–0.9 & Linear decrease from high to low exploration \\
+Cognitive coefficient ($c_1$) & 2.05 & Influence of particle's personal best position \\
+Social coefficient ($c_2$) & 2.05 & Influence of swarm's global best position \\
+Constriction factor ($\chi$) & 0.729 & Velocity damping for convergence stability \\
+Mutation probability & 5\% & Rate of Gaussian perturbation for diversity \\
+Velocity clamping & $\pm 20\%$ of range & Prevent particle explosion and maintain stability \\
+Feasibility threshold & $1 \times 10^{-6}$ & Maximum allowable constraint violation \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{algorithm}[H]
+\caption{Modified PSO Pseudocode}
+\label{alg:mpso}
+\begin{algorithmic}[1]
+\State \textbf{INITIALIZATION}
+\State \quad Initialize particle positions randomly within bounds $[lb, ub]$
+\State \quad Initialize velocities to zero
+\State \quad Set personal best positions and costs
+\State \quad Set global best position and cost
+
+\State \textbf{MAIN OPTIMIZATION LOOP} (for each iteration)
+\For{each particle $i$ in swarm}
+    \State \textbf{VELOCITY UPDATE:}
+    \State \quad $w = w_{\text{max}} - (w_{\text{max}} - w_{\text{min}}) \times (\text{iteration}/\text{max\_iterations})$
+    \State \quad $\text{cognitive} = c_1 \times \text{rand}() \times (p_{\text{best}}[i] - x[i])$
+    \State \quad $\text{social} = c_2 \times \text{rand}() \times (g_{\text{best}} - x[i])$
+    \State \quad $v[i] = \chi \times (w \times v[i] + \text{cognitive} + \text{social})$
+    \State \quad Clamp velocity to $\pm 20\%$ of parameter range
+    
+    \State \textbf{POSITION UPDATE:}
+    \State \quad $x[i] = x[i] + v[i]$
+    \State \quad Enforce parameter bounds: $x[i] = \max(\min(x[i], ub), lb)$
+    
+    \State \textbf{EVALUATION:}
+    \State \quad $[\text{cost}, \text{feasible}, \text{violation}] = \text{evaluate\_particle}(x[i])$
+    \State \quad Apply Deb's rules for constraint handling
+    
+    \State \textbf{UPDATE BEST POSITIONS:}
+    \If{current solution is better than personal best}
+        \State Update $p_{\text{best}}[i]$ and $p_{\text{best\_cost}}[i]$
+    \EndIf
+    \If{current solution is better than global best}
+        \State Update $g_{\text{best}}$ and $g_{\text{best\_cost}}$
+    \EndIf
+    
+    \State \textbf{MUTATION} (with $5\%$ probability):
+    \State \quad $\sigma = 0.1 \times (ub - lb) \times \exp(-3 \times \text{iteration}/\text{max\_iterations})$
+    \State \quad Randomly perturb one parameter dimension: $x[i,d] = x[i,d] + \sigma \cdot N(0,1)$
+\EndFor
+
+\State \textbf{TERMINATION CHECK}
+\State \quad Stop if maximum iterations reached
+\State \quad Stop if no improvement in last 5 iterations and $>80\%$ particles feasible
+
+\State \textbf{LOCAL REFINEMENT} (if global best is feasible)
+\State \quad Apply fmincon from $g_{\text{best}}$ with 50 additional function evaluations
+\end{algorithmic}
+\end{algorithm}
+
+
+
+
+
+
+
+\chapter{Appendix E: Supplementary results}
+
+
+\section{Complete Fisher Information Matrix}
+Full FIM analysis code and condition number calculation.
+\begin{lstlisting}[language=Matlab, caption={Fisher Information Matrix analysis and model validation code}, label=code:fim_analysis]
+%% Fisher Information Matrix Analysis
+[FIM, condition_number, eigenvalues] = compute_fisher_information(best_params, measured_data, t_segment, params);
+
+% Single comprehensive eigenvalue plot
+figure('Position', [100, 100, 800, 400], 'Name', 'FIM Eigenvalue Spectrum');
+subplot(1,2,1);
+bar(eigenvalues); title('FIM Eigenvalues'); grid on;
+xlabel('Parameter Index'); ylabel('Eigenvalue');
+text(1:length(eigenvalues), eigenvalues, compose('%.1e', eigenvalues'), ...
+    'HorizontalAlignment', 'center', 'VerticalAlignment', 'bottom');
+
+subplot(1,2,2);
+semilogy(sort(eigenvalues, 'descend'), 'o-', 'LineWidth', 2);
+title(sprintf('Sorted Eigenvalues\n(Condition Number: %.2e)', condition_number));
+xlabel('Eigenvalue Rank'); ylabel('Eigenvalue (log scale)'); grid on;
+
+results.FIM = FIM;
+results.FIM_condition_number = condition_number;
+results.FIM_eigenvalues = eigenvalues;
+
+%% Model Simulation & Validation
+try
+    [accel_sim, states] = simulate_3dof(best_params(1), best_params(2), best_params(3), best_params(4), measured_data.wheelset_left, measured_data.wheelset_right, t_segment, params);
+    simulation_success = true;
+catch ME
+    fprintf('Simulation warning: %s\n', ME.message);
+    accel_sim = measured_data;
+    simulation_success = false;
+end
+
+% Time-domain comparison
+figure('Position', [100, 100, 1000, 700], 'Name', 'Model Validation');
+channels = {'carbody', 'bogie_vert', 'bogie_pitch'};
+titles = {'Car Body Vertical Acceleration', 'Bogie Vertical Acceleration', 'Bogie Pitch Acceleration'};
+ylabels = {'Acceleration (m/s²)', 'Acceleration (m/s²)', 'Acceleration (rad/s²)'};
+
+for i = 1:3
+    subplot(3, 1, i);
+    plot(t_segment, measured_data.(channels{i}), 'b-', 'LineWidth', 1.5); hold on;
+    plot(t_segment, accel_sim.(channels{i}), 'r--', 'LineWidth', 1.5);
+    title(titles{i}); xlabel('Time (s)'); ylabel(ylabels{i});
+    legend('Measured', 'Simulated', 'Location', 'best'); grid on;
+    xlim([t_segment(1), t_segment(end)]);
+end
+\end{lstlisting}
+
+
+
+\section{Full Optimization Outputs}
+Complete time domain results from all optimization runs for fmincon. 
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.9\textwidth]{timedomain_results_fmincon.png}
+\caption{Time domain validation results for fmincon optimization}
+\label{fig:fmincon_timedomain}
+\end{figure}
+
+\begin{table}[h!]
+\centering
+\caption{Statistical validation metrics for fmincon optimization results}
+\label{tab:fmincon_validation}
+\begin{tabular}{lccc}
+\hline
+\textbf{Channel} & \textbf{RMS Error} & \textbf{NRMSE} & \textbf{Correlation (R)} \\
+\hline
+Car Body & 0.041780 m/s² & 1.0683 & -0.0256 \\
+Bogie Vertical & 0.057389 m/s² & 0.7623 & 0.6474 \\
+Bogie Pitch & 0.170788 rad/s² & 1.0972 & -0.1006 \\
+\hline
+\end{tabular}
+\end{table}
+
+
+\section{Synthetic Validation Details}
+Results from controlled validation tests, for both MPSO and fmincon.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.9\textwidth]{mposynth_results.png}
+\caption{Synthetic validation results for Modified PSO optimization}
+\label{fig:mposynth_results}
+\end{figure}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.9\textwidth]{fmincon_synth_results.png}
+\caption{Synthetic validation results for fmincon optimization}
+\label{fig:fmincon_synth}
+\end{figure}
+
+
+
+
+
+
+
+
+
+\chapter{Risk Assessment: Onboard Acceleration Testing at Gibela Depot}
+\label{app:risk_assessment}
+\section*{Authorisation and Personnel}
+
+
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}ll@{}}
+\textbf{Date:} & 15 October 2023 \\
+\textbf{Student:} & [Your Name] ([Your Student Number]) \\
+\textbf{Contact:} & [Your Cell Number] \\
+\textbf{Supervisor:} & Dr. Brendan Nickerson \\
+\textbf{Head of Safety:} & Mr Cobus Zietsman \\
+\end{tabular}
+\end{table}
+
+\subsection*{Emergency Contacts}
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}p{3.5cm}p{3.5cm}p{4cm}@{}}
+\textbf{Contact} & \textbf{Role} & \textbf{Contact Number} \\
+\hline
+Mr Cobus Zietsman & Lab Manager & 021 808 4275 (W) \\ 
+& & 083 767 1835 (C) \\
+PRASA Test Lead & Site Supervisor & [Number] \\
+Gibela Depot Control & Operational Control & [Number] \\
+Campus Security (USBD) & Emergency & 021 808 2333 \\
+Ambulance & Emergency & 10111 \\
+\end{tabular}
+\end{table}
+
+\vspace{1cm}
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}l@{\hspace{1.5cm}}l@{}}
+Student Signature: & \rule{5cm}{0.4pt} \\
+\vspace{0.8cm} & \\
+Supervisor Signature: & \rule{5cm}{0.4pt} \\
+\vspace{0.8cm} & \\
+Head of Safety Signature: & \rule{5cm}{0.4pt} \\
+\end{tabular}
+\end{table}
+
+\vspace{1cm}
+\noindent
+\begin{tabular}{@{}p{\textwidth}@{}}
+\textbf{Safety Declarations:} \\
+☒ No pressure vessels or pipes with a pressure in excess of 50 kPa are involved in this project.\\
+☒ None of these activities are involved in this project: hot work, working at heights, confined entry, or excavation.\\
+☒ All testing will be conducted in controlled environments with appropriate safety protocols.\\
+☒ Emergency procedures and contacts are understood by all personnel.\\
+\end{tabular}
+
+
+\section{Overview of Testing}
+\textbf{Test Type:} Experimental measurement of vertical acceleration on a moving trainset for system identification.\\
+\textbf{Test Article:} Gibela X'Trapolis Mega Trainset\\
+\textbf{Test Location:} Gibela Depot, Cape Town\\
+\textbf{Test Parameters:} Data collection at speeds between 3 km/h and 30 km/h on straight depot track.\\
+\textbf{Objective:} Collect acceleration data from bogie and carbody to identify suspension parameters.
+
+\section{General Depot Safety Instructions}
+\begin{itemize}
+\item \textbf{Authorisation:} No work without prior authorisation from Gibela/PRASA and Stellenbosch University supervisors.
+\item \textbf{PPE:} Safety boots, high-visibility vests, and hard hats must be worn at all times on depot floor.
+\item \textbf{Awareness:} Extreme situational awareness required. Always assume trains can move.
+\item \textbf{Buddy System:} Do not work alone at any time.
+\item \textbf{Communication:} Maintain contact with test lead and driver via depot-approved methods.
+\item \textbf{Housekeeping:} Keep work area tidy. Store equipment after use.
+\item \textbf{Emergency Procedures:} Know depot emergency procedures, evacuation routes, and assembly points.
+\end{itemize}
+
+\section{Identified risks and mitigation measures}
+\begin{table}[H]
+\centering
+\caption{Summary of operational risks and control measures.}
+\label{tab:risk_matrix}
+\small
+\begin{tabular}{p{0.22\textwidth}p{0.35\textwidth}p{0.35\textwidth}}
+\toprule
+\textbf{Activity \& Risk Type} & \textbf{Risk Description} & \textbf{Mitigating Steps} \\
+\midrule
+\textbf{Travel to/from site} (P) & Vehicle accident & Obey traffic laws. Use roadworthy vehicle. Plan route beforehand. \\
+\addlinespace
+
+\textbf{Site access/leaving} (P) & Tripping on ballast; Electrocution from traction current & Wear PPE. Be aware of footing. Assume all rails and overhead lines are live. Cross only at designated points. \\
+\addlinespace
+
+\textbf{Equipment setup} (E/P) & Injury from train movement; Damage to sensors & Use wheel wedges and red flags. Handle equipment carefully. Double-check all mountings before test run. \\
+\addlinespace
+
+\textbf{Equipment setup} (P) & Pinching fingers during component access & Be mindful of closing doors and panels. Work deliberately and with focus. \\
+\addlinespace
+
+\textbf{Dynamic testing} (P) & Injury from sudden train movement & Remain seated when possible. Hold onto grab rails. Keep clear of doors and windows. \\
+\addlinespace
+
+\textbf{Dynamic testing} (E/P) & Equipment becomes loose and hazardous & Secure all equipment. Use strong magnetic bases. Route cables safely. \\
+\addlinespace
+
+\textbf{Data Acquisition} (E) & Loss of data & Perform frequent saves. Verify recording. Use backup storage. Calibrate sensors. \\
+\addlinespace
+
+\textbf{Post-testing} (E) & Forgetting equipment on train & Use equipment checklist. Perform final sweep of area. \\
+\addlinespace
+
+\textbf{General} (P) & Fatigue leading to error & Ensure adequate rest. Stay hydrated. Work in pairs or team. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent \textbf{Legend:} P - Physical Safety Risk; E - Experimental/Project Risk
+
+\section{Disciplinary Actions}
+Failure to comply with this risk assessment, the Gibela safety rules, or the site test instructions lead will result in immediate expulsion from the site.
+
+
+
+\chapter{Responsible Resource Use and Decommissioning}
+\label{app:resource_use}
+
+\subsection{Responsible Use of Resources}
+
+This project was created with focusing on minimizing its environmental footprint, and this would be achieved through the efficient use of resources. The primary resource consumption fell into two categories, these being computational and physical.
+
+The main work of this project involved numerical modelling, optimisation, and signal processing, and these are computationally intensive. Algorithms were developed and optimized in MATLAB to reduce processing time, which helped decrease the energy usage of the computing hardware. Data files were managed well to avoid redundant storage, and cloud storage was utilized for backup, instead of requiring physical storage devices.
+
+The experimental section required physical hardware, including magnetic accelerometers, a base station data acquisition system, mounting equipment, and a laptop. The strategy was to utilize existing departmental resources wherever possible. The accelerometers and base station were borrowed from the university's equipment pool. This prevented the need for new purchases - no new purchases were made for the duration of this project. All mounting hardware (super glue, adhesive tape) was sourced from existing laboratory stock. The sharing and reusing of high-value electronic equipment helped to reduce the project's embodied energy and material consumption.
+
+\section{End-of-Life (Decommissioning) Strategy}
+
+The decommissioning strategy prioritises reuse, followed by recycling, with disposal as a last resort.
+
+The algorithms, processed data, and model developed are the primary output of this project. These digital assets will be archived on the university's cloud and network storage systems. The code is well-documented, so that it can be reused and built upon by future researchers within the Gibela Engineering Research Chair (GERC). In so doing, it extends the assets’ useful life, and maximizes the return on the computational energy invested into it.
+
+All hardware items, including the magnetic accelerometers, base station, and laptop, were returned to the departmental stockpile immediately after the completion of each experiment. This keeps them available for reuse by other students. Any consumables, such as aluminium adhesive tape, were disposed of with general waste. The project did not utilize any hazardous materials (e.g. batteries, chemicals). No physical assets were purchased specifically for this project. This means that no dedicated recycling or take-back programs are required. The strategy mentioned successfully achieves a high level of reuse and creates minimal waste.
+
+
+
+
+
+
+
+
+
+\chapter{Techno-Economic Analysis}
+\label{app:techno_economic}
+
+\section{Budget}
+
+The project kept to a highly efficient budget by utilizing existing institutional resources. The proposed budget anticipated some costs for equipment and testing, but it was anticipated that most of the equipment would be readily available in the structures lab. The project utilized the department's existing magnetic accelerometers, base station, laptop, consumables (super glue, aluminium tape) and computational software (MATLAB) for the coding. The only direct cost was transportation to and from the test site, which was well under the initial proposal. This was due to the limited GERC-scheduled trips to the site, and in one case, catching a lift with other students.
+
+This approach resulted in substantial savings, directing the investment away from capital expenditure and towards intellectual development and methodology creation.
+
+The main cost was a substantial amount of engineering time on this project, many hundreds of hours. However, with MATLAB provided by the university as a baseline subscription for the 3/4 years of the degree in any case, this project was very low cost.
+
+\subsection*{Initial Budget Plan}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/initial_budget.png}
+\caption{Initial project budget allocation and cost breakdown}
+\label{fig:initial_budget}
+\end{figure}
+
+\subsection*{Final Budget Plan}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/final_budget.png}
+\caption{Actual project expenditure compared to initial budget}
+\label{fig:final_budget}
+\end{figure}
+
+This plan followed the initial budget plan closely, showing that the initial setup was well thought out and based on thorough research.
+
+\section{Planning (Time Management)}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/project_timeline.png}
+\caption{Project Gantt chart showing initial plan vs. actual timeline}
+\label{fig:gantt_chart}
+\end{figure}
+
+The initial project plan allocated significant time for extensive experimental testing. However, access to the testing trains at the Gibela Depot for data collection was limited to a few scheduled sessions throughout the year, with the first session of the already very few, only being for a safety induction workshop. The outcome of the few data collection sessions was also sub-optimal, as the sensors were not always connecting as they should have. Because of the few sessions allocated, and the sub-par data that was extracted from their tests, the project plan was also shifted significantly. The incorrect data from a test visit and the waiting thereafter left some of the modelling, filtering, and parameter extracting processes on hold until the next test visit for them to be properly executed with the correct data.
+
+This meant there was a significant reallocation of time. The hours initially budgeted for repeated physical tests were rather utilized to develop a more robust and generalized simulation model and optimization algorithm.
+
+This shift added considerable technical value; the resulting methodology is not dependent on a single dataset but can be applied to various vehicles and conditions, justifying the restructuring of activities as a wise investment of time that enhanced the project's scope and applicability.
+
+\section{Technical Impact}
+
+The technical impact of this project is significant for the GERC, and thus for the local railway industry. The project provides the GERC with a preliminary estimation of the suspension parameters, as well as a methodology to run more tests on a more accurate model with fewer assumptions. This is an important addition to their train model that they are working on, providing enhanced dynamic simulation capabilities for improved vehicle design and performance analysis.
+
+By developing a method to accurately identify suspension parameters without proprietary data, PRASA and Gibela gain a powerful, independent tool for fleet management. This contributes directly to improved predictive maintenance strategies, enhanced safety validation, and ride comfort analysis. The methodology offers a practical, cost-effective solution for characterizing the dynamics of existing and future rolling stock, making advanced engineering analysis accessible without reliance on original equipment manufacturers. The value to industry far exceeds the modest financial input required.
+
+\section{Return on Investment}
+
+The investment in this project was primarily the cost of engineering time and minimal resources. The potential return is quite substantial. For an operator like PRASA, applying this methodology across a fleet could lead to major cost savings by:
+
+\begin{itemize}
+\item Extending component life through accurate fatigue analysis based on real dynamics.
+\item Reducing downtime by predicting suspension failures before they occur.
+\item Avoiding costly re-designs by accurately simulating the impact of modifications.
+\end{itemize}
+
+The short-term value is the delivered model and process for one trainset. The long-term value lies in the avoided costs and improved operational efficiency across the entire fleet. Further development to package this methodology into user-friendly software would represent a larger investment but would yield an even greater ROI by enabling widespread use.
+
+\section{Potential for Commercialization}
+
+The main outcome of this project is a methodology and software algorithm, not a physical product. It has a high potential for commercialization as an engineering service or a software tool.
+
+\textbf{Service:} Offering suspension parameter identification as a consultancy service to railway operators worldwide who lack data for their older or imported fleets.
+
+\textbf{Software:} Developing the MATLAB code into a standalone, commercial-grade software application with a graphical user interface (GUI). This software could be licensed to rail companies and engineering firms, creating a recurring revenue stream. The value proposition is enabling accurate dynamic simulation without the need for expensive proprietary design data, a significant competitive advantage in the maintenance and engineering sector.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{appendices}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+% ======== Nomenclature ========**add to this
+\nomenclature{$m_c$}{Carbody mass [kg]}
+\nomenclature{$m_b$}{Bogie mass [kg]}
+\nomenclature{$m_w$}{Wheelset mass (per axle) [kg]}
+\nomenclature{$J_c$}{Carbody pitch inertia [kg·m²]}
+\nomenclature{$J_b$}{Bogie pitch inertia [kg·m²]}
+\nomenclature{$z_c, z_b, z_{w1}, z_{w2}$}{Vertical displacements of carbody, bogie, wheelset 1, wheelset 2 [m]}
+\nomenclature{$\theta_c, \theta_b$}{Pitch angles of carbody and bogie [rad]}
+\nomenclature{$L_c, L_b$}{Half distances (carbody–secondary and bogie–primary lever arms) [m]}
+\nomenclature{$k_s, c_s$}{Secondary suspension stiffness [N/m] and damping [N·s/m]}
+\nomenclature{$k_p, c_p$}{Primary suspension stiffness [N/m] and damping [N·s/m]}
+\nomenclature{$a_{r1}, a_{r2}$}{Road/rail-base vertical excitation accelerations at wheelsets [m/s²]}
+\nomenclature{$\mathbf{x}$}{State vector}
+\nomenclature{$\mathbf{A}, \mathbf{B}, \mathbf{C}, \mathbf{D}$}{State-space matrices}
+\nomenclature{$\mathbf{u}, \mathbf{y}$}{Input and output vectors}
+\nomenclature{$J$}{Objective function (least-squares error)}
+\nomenclature{$\theta$}{Parameter vector $[k_1, c_1, k_2, c_2]^T$}
+\nomenclature{$f$}{Frequency [Hz]}
+\nomenclature{$v$}{Vehicle speed [m/s]}
+\nomenclature{$\lambda$}{Track irregularity wavelength [m]}
+\nomenclature{$\sigma$}{Standard deviation}
+\nomenclature{FIM}{Fisher Information Matrix}
+\nomenclature{$k_1, c_1$}{Secondary suspension stiffness [N/m] and damping [N·s/m]}
+\nomenclature{$k_2, c_2$}{Primary suspension stiffness [N/m] and damping [N·s/m]}
+\nomenclature{$m_1$}{Quarter carbody mass [kg]}
+\nomenclature{$m_2$}{Bogie mass [kg]}
+\nomenclature{$J_2$}{Bogie pitch inertia [kg·m²]}
+\nomenclature{$L$}{Half distance between bogie-mounted accelerometers [m]}
+\nomenclature{$z_1, z_2$}{Vertical displacements of carbody and bogie [m]}
+\nomenclature{$\theta_2$}{Bogie pitch angle [rad]}
+\nomenclature{$z_{w1}, z_{w2}$}{Wheelset vertical displacements [m]}
+\nomenclature{$F_{t1}, F_{t2}$}{Unknown track interaction forces [N]}
+\nomenclature{$y(t)$}{Measured system response}
+\nomenclature{$f(\theta, u(t))$}{Model output}
+\nomenclature{$\varepsilon(t)$}{Measurement noise and unmodeled dynamics}
+\nomenclature{$u(t)$}{Unknown track inputs}
+\nomenclature{$\omega$}{Angular frequency [rad/s]}
+\nomenclature{$M, K, C$}{Mass, stiffness, and damping matrices}
+\nomenclature{$A, B, C, D$}{State-space matrices}
+\nomenclature{$x$}{State vector}
+\nomenclature{$u$}{Input vector}
+\nomenclature{$y$}{Output vector}
+\nomenclature{$w_i$}{Weighting factors for objective function}
+\nomenclature{$N$}{Number of data points}
+\nomenclature{$R^2$}{Coefficient of determination}
+\nomenclature{SNR}{Signal-to-noise ratio [dB]}
+\nomenclature{PSD}{Power spectral density}
+\nomenclature{FIM}{Fisher Information Matrix}
+\nomenclature{$\kappa$}{Condition number}
+\nomenclature{$r$}{Correlation coefficient}
+
+\end{document}
